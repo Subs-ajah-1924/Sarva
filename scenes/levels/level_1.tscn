@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/goblin.tscn" id="4_goblin"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/skeleton.tscn" id="5_skeleton"]
 [ext_resource type="Script" path="res://scripts/systems/kill_zone.gd" id="6_kill_zone"]
+[ext_resource type="PackedScene" path="res://scenes/ui/player_hud.tscn" id="7_hud"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6iamk"]
 texture = ExtResource("1_ksju7")
@@ -1851,6 +1852,10 @@ shape = SubResource("RectangleShape2D_ihdgj")
 [node name="Player" parent="." unique_id=2025581617 instance=ExtResource("2_player")]
 position = Vector2(115, 165)
 
+[node name="PlayerHUD" parent="." instance=ExtResource("7_hud")]
+offset_left = 8.0
+offset_top = 8.0
+
 [node name="Slime" parent="." unique_id=451726116 instance=ExtResource("3_slime")]
 position = Vector2(357, 239)
 metadata/_edit_group_ = true
@@ -1860,6 +1865,12 @@ position = Vector2(727, 240)
 
 [node name="Skeleton" parent="." unique_id=859324224 instance=ExtResource("5_skeleton")]
 position = Vector2(1359, 320)
+
+[connection signal="health_changed" from="Player" to="PlayerHUD" method="set_health"]
+[connection signal="energy_changed" from="Player" to="PlayerHUD" method="set_energy"]
+[connection signal="died" from="Slime" to="Player" method="award_energy_from_enemy"]
+[connection signal="died" from="Goblin" to="Player" method="award_energy_from_enemy"]
+[connection signal="died" from="Skeleton" to="Player" method="award_energy_from_enemy"]
 
 [node name="KillZone" type="Area2D" parent="."]
 position = Vector2(960, 440)

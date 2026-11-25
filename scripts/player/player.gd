@@ -17,6 +17,8 @@ const DASH_COOLDOWN := 0.6
 const COMBO_WINDOW := 0.35
 
 signal health_changed(current: int, maximum: int)
+signal energy_changed(current: int, maximum: int)
+signal healed(amount: int)
 signal died(player: Player)
 
 @export var max_health := 10
@@ -25,6 +27,8 @@ signal died(player: Player)
 var facing := 1
 var hurt_time := 0.0
 var health: int
+var energy := 0
+var max_energy := 5
 var is_invulnerable := false
 var invulnerability_time := 0.0
 var dead := false
@@ -62,7 +66,9 @@ func _ready() -> void:
 	spawn_position = global_position
 	health = max_health
 	health_changed.emit(health, max_health)
+	energy_changed.emit(energy, max_energy)
 	sprite.animation_finished.connect(_on_animation_finished)
+	healing_sprite.animation_finished.connect(func(): healing_sprite.hide())
 	hit_sfx.stream = load("res://assets/audio/sfx/char/keno damage.mp3")
 	miss_sfx.stream = load("res://assets/audio/sfx/sword/basic attack rk keno.wav")
 	healing_sprite.hide()
@@ -81,6 +87,8 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if dead:
 		return
+	if InputMap.has_action("heal") and Input.is_action_just_pressed("heal"):
+		heal_from_energy()
 	if hurt_time > 0.0:
 		hurt_time = maxf(hurt_time - delta, 0.0)
 		if hurt_time <= 0.0:
@@ -269,11 +277,35 @@ func heal(amount: int) -> int:
 	health_changed.emit(health, max_health)
 	return restored
 
+func add_energy(amount: int = 1) -> void:
+	var updated := clampi(energy + maxi(amount, 0), 0, max_energy)
+	if updated == energy:
+		return
+	energy = updated
+	energy_changed.emit(energy, max_energy)
+
+func award_energy_from_enemy(_enemy: Enemy) -> void:
+	add_energy()
+
+func heal_from_energy() -> int:
+	var restored := mini(energy, max_health - health)
+	if restored <= 0:
+		return 0
+	heal(restored)
+	energy -= restored
+	energy_changed.emit(energy, max_energy)
+	healing_sprite.show()
+	healing_sprite.play("healing")
+	healed.emit(restored)
+	return restored
+
 
 func die() -> void:
 	if dead:
 		return
 	dead = true
+	energy = 0
+	energy_changed.emit(energy, max_energy)
 	dashing = false
 	attacking = false
 	hurt_time = 0.0
