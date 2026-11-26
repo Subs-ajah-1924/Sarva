@@ -1,67 +1,42 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://dr3rmy1psfuhe"]
 
-[ext_resource type="Script" path="res://scripts/ui/player_hud.gd" id="1"]
+[ext_resource type="Script" uid="uid://f708uf3csw0c" path="res://scripts/ui/player_hud.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dbc5vlxgxm5i4" path="res://assets/sprites/ui/healthbar_frame.png" id="4_tfw32"]
+[ext_resource type="Texture2D" uid="uid://du75rwpwp7kjm" path="res://assets/sprites/ui/healthbar_track.png" id="4_track"]
+[ext_resource type="Texture2D" uid="uid://bt5i3dux43yxq" path="res://assets/sprites/ui/healthbar_fill.png" id="5_fill"]
+[ext_resource type="Texture2D" uid="uid://mnsn8xheg2xj" path="res://assets/sprites/ui/hands_frame.png" id="6_tfw32"]
+[ext_resource type="Texture2D" uid="uid://d0rukuo2fewwp" path="res://assets/sprites/ui/hands_fill.png" id="7_energy_fill"]
 
-[node name="PlayerHUD" type="Control"]
+[node name="Health and Energy Bar" type="Control" unique_id=1341036832]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 140.0
-offset_bottom = 190.0
+offset_top = 3.0
+offset_right = 149.0
+offset_bottom = 65.0
 mouse_filter = 2
 script = ExtResource("1")
 
-[node name="HealthFrame" type="TextureRect" parent="."]
-layout_mode = 0
-offset_right = 96.0
-offset_bottom = 48.0
-expand_mode = 1
+[node name="HealthbarTrack" type="Sprite2D" parent="." unique_id=1076332398]
+position = Vector2(69, 20)
+scale = Vector2(0.952381, 1.2142857)
+texture = ExtResource("4_track")
 
-[node name="HealthFill" type="ColorRect" parent="HealthFrame"]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 22.0
-offset_right = 80.0
-offset_bottom = 30.0
-color = Color(0.72, 0.08, 0.12, 1)
+[node name="HealthbarFill" type="Sprite2D" parent="HealthbarTrack" unique_id=701089400]
+position = Vector2(-0.52500916, 0.8235302)
+scale = Vector2(1.0624999, 1.2352941)
+texture = ExtResource("5_fill")
 
-[node name="HealthLabel" type="Label" parent="HealthFrame"]
-layout_mode = 0
-offset_left = 28.0
-offset_top = 4.0
-offset_right = 84.0
-offset_bottom = 21.0
-theme_override_font_sizes/font_size = 12
-text = "10 / 10"
+[node name="HealthbarFrame" type="Sprite2D" parent="HealthbarTrack" unique_id=744722584]
+position = Vector2(-12.600002, 8.64706)
+scale = Vector2(1.05, 0.82352936)
+texture = ExtResource("4_tfw32")
 
-[node name="EnergySegments" type="VBoxContainer" parent="."]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 54.0
-offset_right = 40.0
-offset_bottom = 186.0
-theme_override_constants/separation = 2
+[node name="HandsFill" type="Sprite2D" parent="HealthbarTrack" unique_id=1148255383]
+position = Vector2(51.44999, 1.7343681)
+scale = Vector2(0.52499986, 0.41312888)
+texture = ExtResource("7_energy_fill")
 
-[node name="Segment1" type="TextureRect" parent="EnergySegments"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-expand_mode = 1
-
-[node name="Segment2" type="TextureRect" parent="EnergySegments"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-expand_mode = 1
-
-[node name="Segment3" type="TextureRect" parent="EnergySegments"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-expand_mode = 1
-
-[node name="Segment4" type="TextureRect" parent="EnergySegments"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-expand_mode = 1
-
-[node name="Segment5" type="TextureRect" parent="EnergySegments"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-expand_mode = 1
+[node name="HandsFrame" type="Sprite2D" parent="HealthbarTrack" unique_id=2062142896]
+position = Vector2(63.399998, 4.467476)
+scale = Vector2(0.4796878, 0.3370149)
+texture = ExtResource("6_tfw32")
