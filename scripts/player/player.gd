@@ -326,7 +326,7 @@ func die() -> void:
 	energy_changed.emit(energy, max_energy)
 	attack_area.set_deferred("monitoring", false)
 	attack_area.set_deferred("monitorable", false)
-	set_deferred("collision_layer", 1)
+	set_deferred("collision_layer", 0)
 	set_deferred("collision_mask", 0)
 	for collision_shape in find_children("CollisionShape2D", "CollisionShape2D", true, false):
 		collision_shape.set_deferred("disabled", true)

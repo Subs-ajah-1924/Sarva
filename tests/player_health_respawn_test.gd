@@ -93,7 +93,7 @@ func _run() -> void:
 	_check(sprite.animation == "death", "player plays death animation")
 	await physics_frame
 	_check(not attack_area.monitoring, "death disables attack monitoring")
-	_check(player.get("collision_layer") == 1, "death keeps player collision layer for kill-zone detection")
+	_check(player.get("collision_layer") == 0, "death disables player collision layer")
 	_check(player.get("collision_mask") == 0, "death disables player collision mask")
 	_check(sprite.animation == "death", "hurt state does not replace death animation")
 	_check(not player.get("_recovering") and player.get("hurt_time") == 0.0, "death clears hurt and recovery state")
