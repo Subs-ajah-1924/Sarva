@@ -51,13 +51,13 @@ func _update_health() -> void:
 		return
 	var ratio := float(health) / float(max_health)
 	if health_track:
-		var track_width := HEALTH_TRACK_WIDTH * ratio
+		var track_width := MAX(1, HEALTH_TRACK_WIDTH * ratio)
 		health_track.region_rect = Rect2(0.0, 0.0, track_width, HEALTH_TRACK_HEIGHT)
-		health_track.offset.x = (track_width - HEALTH_TRACK_WIDTH) * 0.5
+		health_track.offset.x = 0.0
 	if health_fill:
-		var width := HEALTH_FILL_WIDTH * ratio
+		var width := MAX(1, HEALTH_FILL_WIDTH * ratio)
 		health_fill.region_rect = Rect2(0.0, 0.0, width, HEALTH_FILL_HEIGHT)
-		health_fill.offset.x = (width - HEALTH_FILL_WIDTH) * 0.5
+		health_fill.offset.x = 0.0
 
 func _update_energy() -> void:
 	if not is_node_ready() or energy_fill == null:
