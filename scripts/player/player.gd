@@ -4,7 +4,7 @@ class_name Player
 const SPEED := 180.0
 const ACCELERATION := 1400.0
 const FRICTION := 1500.0
-const JUMP_VELOCITY := -300.0
+const JUMP_VELOCITY := -400.0
 const SPRITE_OFFSET_X := 8.0
 const ATTACK_WINDUP := 0.07
 const ATTACK_ACTIVE := 0.10
@@ -15,22 +15,23 @@ const DASH_TIME := 0.18
 const DASH_INVULNERABILITY_TIME := DASH_TIME
 const DASH_COOLDOWN := 0.6
 const COMBO_WINDOW := 0.35
+const RESPAWN_COOLDOWN := 3.0
 
 signal health_changed(current: int, maximum: int)
 signal energy_changed(current: int, maximum: int)
-signal healed(amount: int)
 signal died(player: Player)
 
 @export var max_health := 10
+@export var max_energy := 5
 @export var post_hit_invulnerability := 0.5
 
 var facing := 1
 var hurt_time := 0.0
 var health: int
-var energy := 0
-var max_energy := 5
+var energy: int
 var is_invulnerable := false
 var invulnerability_time := 0.0
+var respawn_elapsed := 0.0
 var dead := false
 var spawn_position := Vector2.ZERO
 var attacking := false
@@ -50,28 +51,49 @@ var _recovering := false
 var _apex_played := false
 var _air_frames := 0
 var _slide_ending := false
+var _was_on_floor := true
 
 var shake_time := 0.0
 var shake_amp := 0.0
+var _respawn_pending := false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var attack_area: Area2D = $AttackHitbox
 @onready var camera: Camera2D = $Camera2D
 @onready var hit_sfx: AudioStreamPlayer = $HitSfx
 @onready var miss_sfx: AudioStreamPlayer = $MissSfx
-@onready var healing_sprite: AnimatedSprite2D = $HealingSprite
+@onready var jump_sfx: AudioStreamPlayer = $JumpSfx
+@onready var dash_sfx: AudioStreamPlayer = $DashSfx
+@onready var land_sfx: AudioStreamPlayer = $LandSfx
+@onready var heal_sfx: AudioStreamPlayer = $HealSfx
+@onready var run_sfx: AudioStreamPlayer = $RunSfx
+@onready var dead_sfx: AudioStreamPlayer = $DeadSfx
+@onready var respawn_sfx: AudioStreamPlayer = $RespawnSfx
+@onready var healing_sprite: AnimatedSprite2D = get_node_or_null("HealingSprite")
 
 
 func _ready() -> void:
 	spawn_position = global_position
 	health = max_health
+	energy = 0
 	health_changed.emit(health, max_health)
 	energy_changed.emit(energy, max_energy)
 	sprite.animation_finished.connect(_on_animation_finished)
-	healing_sprite.animation_finished.connect(func(): healing_sprite.hide())
 	hit_sfx.stream = load("res://assets/audio/sfx/char/keno damage.mp3")
 	miss_sfx.stream = load("res://assets/audio/sfx/sword/basic attack rk keno.wav")
-	healing_sprite.hide()
+	jump_sfx.stream = load("res://assets/audio/sfx/char/jump.mp3")
+	dash_sfx.stream = load("res://assets/audio/sfx/char/dash.mp3")
+	land_sfx.stream = load("res://assets/audio/sfx/char/landing.mp3")
+	heal_sfx.stream = load("res://assets/audio/sfx/char/healing.mp3")
+	var run_stream := load("res://assets/audio/sfx/char/run.mp3") as AudioStreamMP3
+	if run_stream != null:
+		run_stream.loop = true
+	run_sfx.stream = run_stream
+	dead_sfx.stream = load("res://assets/audio/sfx/char/dead.mp3")
+	respawn_sfx.stream = load("res://assets/audio/sfx/char/respawn.mp3")
+	if healing_sprite:
+		healing_sprite.hide()
+		healing_sprite.animation_finished.connect(_on_healing_animation_finished)
 
 
 func _process(delta: float) -> void:
@@ -82,13 +104,38 @@ func _process(delta: float) -> void:
 			camera.offset = Vector2.ZERO
 		else:
 			camera.offset = Vector2(randf_range(-shake_amp, shake_amp), randf_range(-shake_amp, shake_amp))
+	_sync_movement_audio()
+
+
+func _sync_movement_audio() -> void:
+	if dead:
+		if run_sfx.playing:
+			run_sfx.stop()
+		_was_on_floor = false
+		return
+	var on_floor := is_on_floor()
+	if on_floor and not _was_on_floor and _fall_speed > 80.0:
+		land_sfx.play()
+	_was_on_floor = on_floor
+	var should_run := on_floor and not dashing and not attacking and not _recovering and hurt_time <= 0.0 and absf(velocity.x) > 5.0
+	if should_run:
+		if not run_sfx.playing:
+			run_sfx.play()
+	elif run_sfx.playing:
+		run_sfx.stop()
 
 
 func _physics_process(delta: float) -> void:
 	if dead:
+		respawn_elapsed = minf(respawn_elapsed + delta, RESPAWN_COOLDOWN)
+		if respawn_elapsed >= RESPAWN_COOLDOWN and _respawn_pending:
+			respawn(spawn_position)
+			_respawn_pending = false
 		return
-	if InputMap.has_action("heal") and Input.is_action_just_pressed("heal"):
-		heal_from_energy()
+	if not is_on_floor():
+		_fall_speed = velocity.y
+	if Input.is_action_just_pressed("heal"):
+		_try_heal()
 	if hurt_time > 0.0:
 		hurt_time = maxf(hurt_time - delta, 0.0)
 		if hurt_time <= 0.0:
@@ -150,6 +197,7 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		jump_sfx.play()
 
 	var direction := Input.get_axis("move_left", "move_right")
 	if direction != 0.0:
@@ -188,6 +236,7 @@ func _start_dash() -> void:
 	attack_area.monitoring = false
 	velocity = Vector2(facing * DASH_SPEED, 0.0)
 	sprite.play("dash")
+	dash_sfx.play()
 
 
 func _start_attack() -> void:
@@ -275,37 +324,45 @@ func heal(amount: int) -> int:
 		return 0
 	health += restored
 	health_changed.emit(health, max_health)
+	heal_sfx.play()
+	if healing_sprite and healing_sprite.sprite_frames.has_animation("healing"):
+		healing_sprite.play("healing")
+		healing_sprite.show()
 	return restored
+
+
+func _try_heal() -> void:
+	if energy <= 0 or health >= max_health:
+		return
+	if heal(1) != 1:
+		return
+	energy -= 1
+	energy_changed.emit(energy, max_energy)
+
+
+func _on_healing_animation_finished() -> void:
+	if healing_sprite and healing_sprite.animation == "healing":
+		healing_sprite.hide()
+
 
 func add_energy(amount: int = 1) -> void:
-	var updated := clampi(energy + maxi(amount, 0), 0, max_energy)
-	if updated == energy:
+	if dead:
 		return
-	energy = updated
-	energy_changed.emit(energy, max_energy)
+	var before := energy
+	energy = mini(energy + maxi(amount, 0), max_energy)
+	if energy != before:
+		energy_changed.emit(energy, max_energy)
 
-func award_energy_from_enemy(_enemy: Enemy) -> void:
-	add_energy()
 
-func heal_from_energy() -> int:
-	var restored := mini(energy, max_health - health)
-	if restored <= 0:
-		return 0
-	heal(restored)
-	energy -= restored
-	energy_changed.emit(energy, max_energy)
-	healing_sprite.show()
-	healing_sprite.play("healing")
-	healed.emit(restored)
-	return restored
+func award_energy_from_enemy(_enemy: Node = null) -> void:
+	add_energy(1)
 
 
 func die() -> void:
 	if dead:
 		return
 	dead = true
-	energy = 0
-	energy_changed.emit(energy, max_energy)
+	respawn_elapsed = 0.0
 	dashing = false
 	attacking = false
 	hurt_time = 0.0
@@ -315,21 +372,27 @@ func die() -> void:
 	velocity = Vector2.ZERO
 	is_invulnerable = false
 	invulnerability_time = 0.0
+	energy = 0
+	energy_changed.emit(energy, max_energy)
 	attack_area.set_deferred("monitoring", false)
 	attack_area.set_deferred("monitorable", false)
-	set_deferred("collision_layer", 1)
+	set_deferred("collision_layer", 0)
 	set_deferred("collision_mask", 0)
 	for collision_shape in find_children("CollisionShape2D", "CollisionShape2D", true, false):
 		collision_shape.set_deferred("disabled", true)
 	died.emit(self)
 	sprite.play("death")
+	dead_sfx.play()
+	run_sfx.stop()
 
 
 func respawn(at: Vector2) -> void:
 	global_position = at
 	dead = false
 	health = max_health
+	energy = 0
 	health_changed.emit(health, max_health)
+	energy_changed.emit(energy, max_energy)
 	velocity = Vector2.ZERO
 	attacking = false
 	dashing = false
@@ -351,6 +414,9 @@ func respawn(at: Vector2) -> void:
 	_apex_played = false
 	_air_frames = 0
 	_slide_ending = false
+	_was_on_floor = true
+	run_sfx.stop()
+	respawn_sfx.play()
 	attack_area.set_deferred("monitoring", false)
 	attack_area.set_deferred("monitorable", false)
 	collision_layer = 1
@@ -363,7 +429,7 @@ func respawn(at: Vector2) -> void:
 
 func _on_animation_finished() -> void:
 	if dead and sprite.animation == "death":
-		respawn(spawn_position)
+		_respawn_pending = true
 		return
 	if sprite.animation == "knockback_recover":
 		_recovering = false
