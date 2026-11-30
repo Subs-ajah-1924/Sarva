@@ -2,10 +2,10 @@ extends Control
 
 const HEALTH_FRAME = preload("res://assets/sprites/ui/healthbar_frame.png")
 const ENERGY_TEXTURE = preload("res://assets/sprites/ui/hands_frame.png")
-const HEALTH_TRACK_WIDTH := 84.0
-const HEALTH_TRACK_HEIGHT := 14.0
 const HEALTH_FILL_WIDTH := 84.0
 const HEALTH_FILL_HEIGHT := 14.0
+const HEALTH_TRACK_WIDTH := 84.0
+const HEALTH_TRACK_HEIGHT := 14.0
 const ENERGY_FILL_WIDTH := 64.0
 const ENERGY_FILL_HEIGHT := 51.0
 const ENERGY_FILL_BOTTOM := 121.0
@@ -50,14 +50,18 @@ func _update_health() -> void:
 	if not is_node_ready():
 		return
 	var ratio := float(health) / float(max_health)
-	if health_track:
-		var track_width := MAX(1, HEALTH_TRACK_WIDTH * ratio)
-		health_track.region_rect = Rect2(0.0, 0.0, track_width, HEALTH_TRACK_HEIGHT)
-		health_track.offset.x = 0.0
 	if health_fill:
-		var width := MAX(1, HEALTH_FILL_WIDTH * ratio)
+		var width := maxf(1.0, HEALTH_FILL_WIDTH * ratio)
 		health_fill.region_rect = Rect2(0.0, 0.0, width, HEALTH_FILL_HEIGHT)
-		health_fill.offset.x = 0.0
+		# Keep the left edge fixed so damage drains the fill toward the left.
+		health_fill.offset.x = (width - HEALTH_FILL_WIDTH) * 0.5
+	if health_track and health_fill:
+		# Match the track's right edge to the fill's right edge so the empty
+		# background never peeks past the HP fill as it drains left.
+		var fill_right := health_fill.position.x + (health_fill.offset.x + health_fill.region_rect.size.x * 0.5) * health_fill.scale.x
+		var track_width := clampf(fill_right + HEALTH_TRACK_WIDTH * 0.5, 1.0, HEALTH_TRACK_WIDTH)
+		health_track.region_rect = Rect2(0.0, 0.0, track_width, HEALTH_TRACK_HEIGHT)
+		health_track.offset.x = (track_width - HEALTH_TRACK_WIDTH) * 0.5
 
 func _update_energy() -> void:
 	if not is_node_ready() or energy_fill == null:
