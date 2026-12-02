@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://712j8uwxj11f"]
+
+[ext_resource type="Texture2D" uid="uid://o6hj65uhexel" path="res://assets/sprites/ui/buttons/pause-menu.png" id="1_8fwbo"]
+[ext_resource type="Texture2D" uid="uid://b0jhaffgeleey" path="res://assets/sprites/ui/buttons/close.png" id="2_2rlsb"]
+[ext_resource type="Texture2D" uid="uid://b36h746200jh7" path="res://assets/sprites/ui/buttons/restart.png" id="3_coo1x"]
+[ext_resource type="Texture2D" uid="uid://bifbsdaacb63d" path="res://assets/sprites/ui/buttons/settings.png" id="4_2jkta"]
+[ext_resource type="Texture2D" uid="uid://b8bw71u5wu5qd" path="res://assets/sprites/ui/buttons/sound_off.png" id="5_ht4ye"]
+[ext_resource type="Texture2D" uid="uid://h4jn0xenvlbi" path="res://assets/sprites/ui/buttons/sound_on.png" id="6_7yca1"]
+[ext_resource type="Texture2D" uid="uid://gtdt58ihul7w" path="res://assets/sprites/ui/buttons/exit.png" id="7_lrbnh"]
+
+[node name="PauseMenu" type="Control" unique_id=1445967377]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 158.0
+offset_top = 112.0
+offset_right = -167.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseMenu" type="Sprite2D" parent="." unique_id=250033874]
+position = Vector2(77.14287, 55.999996)
+scale = Vector2(0.3214286, 0.32142857)
+texture = ExtResource("1_8fwbo")
+
+[node name="Close" type="Sprite2D" parent="." unique_id=162812271]
+position = Vector2(139.99998, 17.000008)
+scale = Vector2(1.0624989, 1.0034724)
+texture = ExtResource("2_2rlsb")
+
+[node name="Restart" type="Sprite2D" parent="." unique_id=423303564]
+position = Vector2(23, 42)
+texture = ExtResource("3_coo1x")
+
+[node name="Settings" type="Sprite2D" parent="." unique_id=1718824115]
+position = Vector2(23, 63)
+texture = ExtResource("4_2jkta")
+
+[node name="SoundOff" type="Sprite2D" parent="." unique_id=1635186978]
+position = Vector2(123, 97)
+scale = Vector2(0.8125, 0.8125)
+texture = ExtResource("5_ht4ye")
+
+[node name="SoundOn" type="Sprite2D" parent="." unique_id=1608234518]
+position = Vector2(142.00003, 97)
+scale = Vector2(0.8125005, 0.8125005)
+texture = ExtResource("6_7yca1")
+
+[node name="Exit" type="Sprite2D" parent="." unique_id=437946496]
+position = Vector2(23, 84)
+texture = ExtResource("7_lrbnh")
