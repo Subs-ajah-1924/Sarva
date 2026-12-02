@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mnsn8xheg2xj"
-path="res://.godot/imported/hands_frame.png-a86c6535e9beca4d22d8e3289ae8e696.ctex"
+uid="uid://b8bw71u5wu5qd"
+path="res://.godot/imported/sound_off.png-01fb5a8d6b1093d8f740a4150bf200a1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/hands_frame.png"
-dest_files=["res://.godot/imported/hands_frame.png-a86c6535e9beca4d22d8e3289ae8e696.ctex"]
+source_file="res://assets/sprites/ui/buttons/sound_off.png"
+dest_files=["res://.godot/imported/sound_off.png-01fb5a8d6b1093d8f740a4150bf200a1.ctex"]
 
 [params]
 

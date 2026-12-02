@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bt5i3dux43yxq"
-path="res://.godot/imported/healthbar_fill.png-be813742b69d354d730f2e4e9086e02b.ctex"
+uid="uid://6r1qrprg5rsy"
+path="res://.godot/imported/jump.png-3d7df7532d58e90e49928c488b795253.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/healthbar_fill.png"
-dest_files=["res://.godot/imported/healthbar_fill.png-be813742b69d354d730f2e4e9086e02b.ctex"]
+source_file="res://assets/sprites/ui/buttons/jump.png"
+dest_files=["res://.godot/imported/jump.png-3d7df7532d58e90e49928c488b795253.ctex"]
 
 [params]
 

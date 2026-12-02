@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6j1y6uvulppu"
-path="res://.godot/imported/UI_stone_buttons_light_2.png-914940e6d6cf73b9298f327b52e2e138.ctex"
+uid="uid://bico0g4m0ywoi"
+path="res://.godot/imported/info.png-b7f5c0ee0607ddc9630536efc15f6b15.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/UI_stone_buttons_light_2.png"
-dest_files=["res://.godot/imported/UI_stone_buttons_light_2.png-914940e6d6cf73b9298f327b52e2e138.ctex"]
+source_file="res://assets/sprites/ui/buttons/info.png"
+dest_files=["res://.godot/imported/info.png-b7f5c0ee0607ddc9630536efc15f6b15.ctex"]
 
 [params]
 

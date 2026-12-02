@@ -1,18 +1,23 @@
 [gd_scene format=3 uid="uid://dr3rmy1psfuhe"]
 
 [ext_resource type="Script" uid="uid://pc2gqwsrl1c4" path="res://scripts/ui/player_hud.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://dbc5vlxgxm5i4" path="res://assets/sprites/ui/healthbar_frame.png" id="4_tfw32"]
-[ext_resource type="Texture2D" uid="uid://du75rwpwp7kjm" path="res://assets/sprites/ui/healthbar_track.png" id="4_track"]
-[ext_resource type="Texture2D" uid="uid://bt5i3dux43yxq" path="res://assets/sprites/ui/healthbar_fill.png" id="5_fill"]
-[ext_resource type="Texture2D" uid="uid://mnsn8xheg2xj" path="res://assets/sprites/ui/hands_frame.png" id="6_tfw32"]
-[ext_resource type="Texture2D" uid="uid://d0rukuo2fewwp" path="res://assets/sprites/ui/hands_fill.png" id="7_energy_fill"]
+[ext_resource type="Texture2D" uid="uid://dbc5vlxgxm5i4" path="res://assets/sprites/ui/healthbar/healthbar_frame.png" id="4_tfw32"]
+[ext_resource type="Texture2D" uid="uid://du75rwpwp7kjm" path="res://assets/sprites/ui/healthbar/healthbar_track.png" id="4_track"]
+[ext_resource type="Texture2D" uid="uid://dyxhwnp4a2m61" path="res://assets/sprites/ui/buttons/pause.png" id="5_7l16x"]
+[ext_resource type="Texture2D" uid="uid://bt5i3dux43yxq" path="res://assets/sprites/ui/healthbar/healthbar_fill.png" id="5_fill"]
+[ext_resource type="Texture2D" uid="uid://mnsn8xheg2xj" path="res://assets/sprites/ui/healthbar/hands_frame.png" id="6_tfw32"]
+[ext_resource type="Texture2D" uid="uid://d0rukuo2fewwp" path="res://assets/sprites/ui/healthbar/hands_fill.png" id="7_energy_fill"]
+[ext_resource type="Texture2D" uid="uid://bs7s3q3vivcpb" path="res://assets/sprites/ui/joystick.png" id="7_nh6vl"]
+[ext_resource type="Texture2D" uid="uid://cxn50lrqxuutn" path="res://assets/sprites/ui/buttons/attack.png" id="8_c78lu"]
+[ext_resource type="Texture2D" uid="uid://kud63cn6roga" path="res://assets/sprites/ui/buttons/dash.png" id="9_7l16x"]
+[ext_resource type="Texture2D" uid="uid://6r1qrprg5rsy" path="res://assets/sprites/ui/buttons/jump.png" id="10_gi43h"]
 
 [node name="Health and Energy Bar" type="Control" unique_id=1341036832]
 layout_mode = 3
 anchors_preset = 0
 offset_top = 3.0
-offset_right = 149.0
-offset_bottom = 65.0
+offset_right = 150.0
+offset_bottom = 67.0
 mouse_filter = 2
 script = ExtResource("1")
 
@@ -31,6 +36,11 @@ position = Vector2(-12.600002, 8.64706)
 scale = Vector2(1.05, 0.82352936)
 texture = ExtResource("4_tfw32")
 
+[node name="Pause" type="Sprite2D" parent="HealthbarTrack" unique_id=2138971235]
+position = Vector2(408.875, -1.2016258)
+scale = Vector2(2.021871, 1.570385)
+texture = ExtResource("5_7l16x")
+
 [node name="HandsFill" type="Sprite2D" parent="." unique_id=1148255383]
 position = Vector2(117.99999, 22.106018)
 scale = Vector2(0.4999999, 0.50165653)
@@ -40,3 +50,23 @@ texture = ExtResource("7_energy_fill")
 position = Vector2(22.761917, 6.615631)
 scale = Vector2(0.91369134, 0.8157622)
 texture = ExtResource("6_tfw32")
+
+[node name="Joystick" type="Sprite2D" parent="." unique_id=1367470]
+position = Vector2(79, 222.5)
+scale = Vector2(1.140625, 1.140625)
+texture = ExtResource("7_nh6vl")
+
+[node name="Attack" type="Sprite2D" parent="." unique_id=420817583]
+position = Vector2(436.75, 226.74995)
+scale = Vector2(0.37152758, 0.37152758)
+texture = ExtResource("8_c78lu")
+
+[node name="Dash" type="Sprite2D" parent="." unique_id=1379779467]
+position = Vector2(372, 234.00002)
+scale = Vector2(0.2638889, 0.2638889)
+texture = ExtResource("9_7l16x")
+
+[node name="Jump" type="Sprite2D" parent="." unique_id=1073262413]
+position = Vector2(443.99997, 167)
+scale = Vector2(0.26215297, 0.26215297)
+texture = ExtResource("10_gi43h")

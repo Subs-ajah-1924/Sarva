@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbc5vlxgxm5i4"
-path="res://.godot/imported/healthbar_frame.png-5a51663d15e6d7f137d00db6caf02947.ctex"
+uid="uid://drpqv4u1fanj0"
+path="res://.godot/imported/settings_pressed.png-978c06b5ed92f5824b13bab2a1bbc8cd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/healthbar_frame.png"
-dest_files=["res://.godot/imported/healthbar_frame.png-5a51663d15e6d7f137d00db6caf02947.ctex"]
+source_file="res://assets/sprites/ui/main menu/settings_pressed.png"
+dest_files=["res://.godot/imported/settings_pressed.png-978c06b5ed92f5824b13bab2a1bbc8cd.ctex"]
 
 [params]
 

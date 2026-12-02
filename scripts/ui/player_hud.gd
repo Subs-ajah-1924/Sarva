@@ -1,7 +1,7 @@
 extends Control
 
-const HEALTH_FRAME = preload("res://assets/sprites/ui/healthbar_frame.png")
-const ENERGY_TEXTURE = preload("res://assets/sprites/ui/hands_frame.png")
+const HEALTH_FRAME = preload("res://assets/sprites/ui/healthbar/healthbar_frame.png")
+const ENERGY_TEXTURE = preload("res://assets/sprites/ui/healthbar/hands_frame.png")
 const HEALTH_FILL_WIDTH := 84.0
 const HEALTH_FILL_HEIGHT := 14.0
 const HEALTH_TRACK_WIDTH := 84.0

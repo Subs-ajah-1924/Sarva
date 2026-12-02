@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddke1h3pxgxlm"
-path="res://.godot/imported/UI_grey_buttons_light_pressed_1.png-a17771b716418f843a4d53a13b4cb5e1.ctex"
+uid="uid://cxbi8li1mjgqx"
+path="res://.godot/imported/hands.png-426bd549977bf49d39936614ec76891b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/UI_grey_buttons_light_pressed_1.png"
-dest_files=["res://.godot/imported/UI_grey_buttons_light_pressed_1.png-a17771b716418f843a4d53a13b4cb5e1.ctex"]
+source_file="res://assets/sprites/ui/healthbar/hands.png"
+dest_files=["res://.godot/imported/hands.png-426bd549977bf49d39936614ec76891b.ctex"]
 
 [params]
 
