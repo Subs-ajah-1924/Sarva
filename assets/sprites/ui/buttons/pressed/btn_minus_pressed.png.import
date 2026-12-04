@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dd3y4ok1kf6kd"
-path="res://.godot/imported/pausemenu.png-be00339319552a5d48f86a6223a5880a.ctex"
+uid="uid://bt70xs8ah0v0p"
+path="res://.godot/imported/btn_minus_pressed.png-3d0669cf3a4e52d97accc46adc352361.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://pausemenu.png"
-dest_files=["res://.godot/imported/pausemenu.png-be00339319552a5d48f86a6223a5880a.ctex"]
+source_file="res://assets/sprites/ui/buttons/pressed/btn_minus_pressed.png"
+dest_files=["res://.godot/imported/btn_minus_pressed.png-3d0669cf3a4e52d97accc46adc352361.ctex"]
 
 [params]
 

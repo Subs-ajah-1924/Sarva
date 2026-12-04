@@ -39,6 +39,27 @@ volume_db = -2.0
 [node name="MissSfx" type="AudioStreamPlayer" parent="." unique_id=1281057402]
 volume_db = -8.0
 
+[node name="JumpSfx" type="AudioStreamPlayer" parent="." unique_id=1281057403]
+volume_db = -4.0
+
+[node name="DashSfx" type="AudioStreamPlayer" parent="." unique_id=1281057404]
+volume_db = -4.0
+
+[node name="LandingSfx" type="AudioStreamPlayer" parent="." unique_id=1281057405]
+volume_db = -6.0
+
+[node name="DeadSfx" type="AudioStreamPlayer" parent="." unique_id=1281057406]
+volume_db = -2.0
+
+[node name="RespawnSfx" type="AudioStreamPlayer" parent="." unique_id=1281057407]
+volume_db = -4.0
+
+[node name="HealingSfx" type="AudioStreamPlayer" parent="." unique_id=1281057408]
+volume_db = -4.0
+
+[node name="RunSfx" type="AudioStreamPlayer" parent="." unique_id=1281057409]
+volume_db = -10.0
+
 [node name="AttackHitbox" type="Area2D" parent="." unique_id=1587975070]
 position = Vector2(20, -18)
 collision_layer = 0

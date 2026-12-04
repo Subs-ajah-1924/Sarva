@@ -1,0 +1,295 @@
+[gd_scene format=3 uid="uid://d0qpoqpi5evms"]
+
+[ext_resource type="Texture2D" uid="uid://cangw8a7o21h4" path="res://assets/sprites/items/icons/bgbiru.png" id="1_c33f1"]
+[ext_resource type="Texture2D" uid="uid://dvtn2hru3k0tw" path="res://assets/sprites/ui/main menu/play.png" id="1_w8bmh"]
+[ext_resource type="Texture2D" uid="uid://bl55oy8vt6xqr" path="res://assets/sprites/ui/main menu/settings.png" id="2_n70rl"]
+[ext_resource type="Texture2D" uid="uid://fdlgc4us1e5i" path="res://assets/sprites/ui/main menu/quitgame.png" id="3_ur66n"]
+[ext_resource type="Texture2D" uid="uid://bico0g4m0ywoi" path="res://assets/sprites/ui/buttons/info.png" id="4_n70rl"]
+[ext_resource type="Texture2D" uid="uid://p4vgkaatqpao" path="res://assets/sprites/items/icons/Sarva-Animated-Sheet.png" id="5_ur66n"]
+[ext_resource type="FontFile" uid="uid://ddvcrr3n7yk7l" path="res://assets/fonts/PressStart2P-Regular.ttf" id="7_au131"]
+[ext_resource type="Texture2D" uid="uid://ddj6pejhufjqo" path="res://assets/sprites/ui/main menu/play.webp" id="7_onvjh"]
+[ext_resource type="Script" uid="uid://cg13fdo740tti" path="res://scripts/ui/main_menu.gd" id="8_menu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c33f1"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_au131"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onvjh"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ccc4y"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kh2v"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7iedf"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8n5hm"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g62i5"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r06xv"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3fc1d"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtv4q"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqykt"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(704, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5f6lo"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(768, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nipc"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(832, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bdxhv"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(896, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4p24"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(960, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekmi6"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(1024, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gv4a7"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(1088, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6kl2g"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(1152, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1m17w"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(1216, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djhg6"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(1280, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3s50u"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(1344, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bnmmo"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(1408, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkvwk"]
+atlas = ExtResource("5_ur66n")
+region = Rect2(1472, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s0qkp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c33f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_au131")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onvjh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ccc4y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kh2v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7iedf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8n5hm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g62i5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r06xv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3fc1d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtv4q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqykt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5f6lo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6nipc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bdxhv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4p24")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekmi6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gv4a7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6kl2g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1m17w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_djhg6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3s50u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bnmmo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkvwk")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 16.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title_shadow"]
+font = ExtResource("7_au131")
+font_size = 30
+font_color = Color(0.0196078, 0.0235294, 0.0470588, 0.75)
+
+[sub_resource type="LabelSettings" id="LabelSettings_s0qkp"]
+font = ExtResource("7_au131")
+font_size = 30
+outline_size = 2
+outline_color = Color(0.0784314, 0.0627451, 0.109804, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_body"]
+font = ExtResource("7_au131")
+font_size = 8
+outline_size = 1
+outline_color = Color(0.0784314, 0.0627451, 0.109804, 1)
+shadow_color = Color(0.0196078, 0.0235294, 0.0470588, 1)
+
+[node name="MainMenu" type="Control" unique_id=2037608212]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_menu")
+
+[node name="Bgbiru" type="Sprite2D" parent="." unique_id=274416873]
+position = Vector2(239.44443, 135.875)
+scale = Vector2(0.3361111, 0.3361111)
+texture = ExtResource("1_c33f1")
+
+[node name="Quitgame" type="Sprite2D" parent="Bgbiru" unique_id=920261641]
+position = Vector2(-429.75232, 217.56189)
+scale = Vector2(0.8832656, 1.0227262)
+texture = ExtResource("3_ur66n")
+
+[node name="Info" type="Sprite2D" parent="Bgbiru" unique_id=1054948184]
+position = Vector2(658.4298, -345.49588)
+scale = Vector2(4.3698344, 4.3698344)
+texture = ExtResource("4_n70rl")
+
+[node name="Settings" type="Sprite2D" parent="Bgbiru" unique_id=1544517341]
+position = Vector2(-429.75195, 128.30576)
+scale = Vector2(0.88326406, 1.0227275)
+texture = ExtResource("2_n70rl")
+
+[node name="Sarva_Icon" type="AnimatedSprite2D" parent="Bgbiru" unique_id=304951710]
+position = Vector2(322.23145, 35.330627)
+scale = Vector2(6.9498963, 6.9498963)
+sprite_frames = SubResource("SpriteFrames_s0qkp")
+animation = &"idle"
+frame_progress = 0.4009093
+
+[node name="Play" type="Sprite2D" parent="Bgbiru" unique_id=579171412]
+position = Vector2(-429.75195, 41.281036)
+scale = Vector2(0.88326406, 0.9994844)
+texture = ExtResource("1_w8bmh")
+
+[node name="TitleShadow" type="Label" parent="." unique_id=-1846815586]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 94.0
+offset_right = 196.0
+offset_bottom = 128.0
+text = "SARVA"
+label_settings = SubResource("LabelSettings_title_shadow")
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Sarva" type="Label" parent="." unique_id=226208197]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 90.0
+offset_right = 192.0
+offset_bottom = 124.0
+text = "SARVA"
+label_settings = SubResource("LabelSettings_s0qkp")
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Start Game" type="Label" parent="." unique_id=2020060029]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 145.0
+offset_right = 103.0
+offset_bottom = 155.0
+text = "START"
+label_settings = SubResource("LabelSettings_body")
+
+[node name="Label" type="Label" parent="." unique_id=893182003]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 204.0
+offset_right = 108.0
+offset_bottom = 216.0
+text = "QUIT"
+label_settings = SubResource("LabelSettings_body")
+
+[node name="Label2" type="Label" parent="." unique_id=566455317]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 174.0
+offset_right = 140.0
+offset_bottom = 186.0
+text = "SETTINGS"
+label_settings = SubResource("LabelSettings_body")

@@ -7,6 +7,23 @@
 [ext_resource type="Texture2D" uid="uid://b8bw71u5wu5qd" path="res://assets/sprites/ui/buttons/sound_off.png" id="5_ht4ye"]
 [ext_resource type="Texture2D" uid="uid://h4jn0xenvlbi" path="res://assets/sprites/ui/buttons/sound_on.png" id="6_7yca1"]
 [ext_resource type="Texture2D" uid="uid://gtdt58ihul7w" path="res://assets/sprites/ui/buttons/exit.png" id="7_lrbnh"]
+[ext_resource type="FontFile" uid="uid://ddvcrr3n7yk7l" path="res://assets/fonts/PressStart2P-Regular.ttf" id="8_2rlsb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_s0qkp"]
+font = ExtResource("8_2rlsb")
+font_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_nq4s8"]
+font = ExtResource("8_2rlsb")
+font_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_dbdb8"]
+font = ExtResource("8_2rlsb")
+font_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_h2il1"]
+font = ExtResource("8_2rlsb")
+font_size = 10
 
 [node name="PauseMenu" type="Control" unique_id=1445967377]
 layout_mode = 3
@@ -14,9 +31,9 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 158.0
-offset_top = 112.0
+offset_top = 78.0
 offset_right = -167.0
-offset_bottom = -48.0
+offset_bottom = -82.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -25,29 +42,68 @@ position = Vector2(77.14287, 55.999996)
 scale = Vector2(0.3214286, 0.32142857)
 texture = ExtResource("1_8fwbo")
 
-[node name="Close" type="Sprite2D" parent="." unique_id=162812271]
-position = Vector2(139.99998, 17.000008)
-scale = Vector2(1.0624989, 1.0034724)
-texture = ExtResource("2_2rlsb")
-
-[node name="Restart" type="Sprite2D" parent="." unique_id=423303564]
-position = Vector2(23, 42)
+[node name="Restart" type="Sprite2D" parent="PauseMenu" unique_id=423303564]
+position = Vector2(-168.44446, -43.555542)
+scale = Vector2(3.1111107, 3.111111)
 texture = ExtResource("3_coo1x")
 
-[node name="Settings" type="Sprite2D" parent="." unique_id=1718824115]
-position = Vector2(23, 63)
+[node name="Settings" type="Sprite2D" parent="PauseMenu" unique_id=1718824115]
+position = Vector2(-168.44446, 21.777771)
+scale = Vector2(3.1111107, 3.111111)
 texture = ExtResource("4_2jkta")
 
-[node name="SoundOff" type="Sprite2D" parent="." unique_id=1635186978]
-position = Vector2(123, 97)
-scale = Vector2(0.8125, 0.8125)
+[node name="SoundOff" type="Sprite2D" parent="PauseMenu" unique_id=1635186978]
+position = Vector2(142.66663, 127.55554)
+scale = Vector2(2.5277774, 2.5277777)
 texture = ExtResource("5_ht4ye")
 
-[node name="SoundOn" type="Sprite2D" parent="." unique_id=1608234518]
-position = Vector2(142.00003, 97)
-scale = Vector2(0.8125005, 0.8125005)
+[node name="SoundOn" type="Sprite2D" parent="PauseMenu" unique_id=1608234518]
+position = Vector2(201.77783, 127.55554)
+scale = Vector2(2.5277789, 2.527779)
 texture = ExtResource("6_7yca1")
 
-[node name="Exit" type="Sprite2D" parent="." unique_id=437946496]
-position = Vector2(23, 84)
+[node name="Exit" type="Sprite2D" parent="PauseMenu" unique_id=437946496]
+position = Vector2(-168.44446, 87.111115)
+scale = Vector2(3.1111107, 3.111111)
 texture = ExtResource("7_lrbnh")
+
+[node name="Close" type="Sprite2D" parent="PauseMenu" unique_id=162812271]
+position = Vector2(195.55548, -121.33328)
+scale = Vector2(3.3055518, 3.1219141)
+texture = ExtResource("2_2rlsb")
+
+[node name="Menu" type="Label" parent="." unique_id=68545118]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 11.0
+offset_right = 105.0
+offset_bottom = 24.0
+text = "Menu"
+label_settings = SubResource("LabelSettings_s0qkp")
+
+[node name="Settings" type="Label" parent="." unique_id=1282823519]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 59.0
+offset_right = 115.0
+offset_bottom = 72.0
+text = "Settings"
+label_settings = SubResource("LabelSettings_nq4s8")
+
+[node name="quit" type="Label" parent="." unique_id=867176363]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 80.0
+offset_right = 84.0
+offset_bottom = 91.0
+text = "Quit"
+label_settings = SubResource("LabelSettings_dbdb8")
+
+[node name="restart" type="Label" parent="." unique_id=1980575670]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 37.0
+offset_right = 110.0
+offset_bottom = 50.0
+text = "Restart"
+label_settings = SubResource("LabelSettings_h2il1")

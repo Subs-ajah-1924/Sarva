@@ -58,6 +58,13 @@ var shake_amp := 0.0
 @onready var camera: Camera2D = $Camera2D
 @onready var hit_sfx: AudioStreamPlayer = $HitSfx
 @onready var miss_sfx: AudioStreamPlayer = $MissSfx
+@onready var jump_sfx: AudioStreamPlayer = $JumpSfx
+@onready var dash_sfx: AudioStreamPlayer = $DashSfx
+@onready var landing_sfx: AudioStreamPlayer = $LandingSfx
+@onready var dead_sfx: AudioStreamPlayer = $DeadSfx
+@onready var respawn_sfx: AudioStreamPlayer = $RespawnSfx
+@onready var healing_sfx: AudioStreamPlayer = $HealingSfx
+@onready var run_sfx: AudioStreamPlayer = $RunSfx
 @onready var healing_sprite: AnimatedSprite2D = get_node_or_null("HealingSprite")
 
 
@@ -68,8 +75,17 @@ func _ready() -> void:
 	health_changed.emit(health, max_health)
 	energy_changed.emit(energy, max_energy)
 	sprite.animation_finished.connect(_on_animation_finished)
+	
 	hit_sfx.stream = load("res://assets/audio/sfx/char/keno damage.mp3")
 	miss_sfx.stream = load("res://assets/audio/sfx/sword/basic attack rk keno.wav")
+	jump_sfx.stream = load("res://assets/audio/sfx/char/jump.mp3")
+	dash_sfx.stream = load("res://assets/audio/sfx/char/dash.mp3")
+	landing_sfx.stream = load("res://assets/audio/sfx/char/landing.mp3")
+	dead_sfx.stream = load("res://assets/audio/sfx/char/dead.mp3")
+	respawn_sfx.stream = load("res://assets/audio/sfx/char/respawn.mp3")
+	healing_sfx.stream = load("res://assets/audio/sfx/char/healing.mp3")
+	run_sfx.stream = load("res://assets/audio/sfx/char/run.mp3")
+	
 	if healing_sprite:
 		healing_sprite.hide()
 		healing_sprite.animation_finished.connect(_on_healing_animation_finished)
@@ -151,6 +167,7 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		jump_sfx.play()
 
 	var direction := Input.get_axis("move_left", "move_right")
 	if direction != 0.0:
@@ -168,6 +185,7 @@ func _physics_process(delta: float) -> void:
 		_was_in_air = false
 		_air_frames = 0
 		_apex_played = false
+		landing_sfx.play()
 	elif is_on_floor():
 		_air_frames = 0
 
@@ -189,6 +207,7 @@ func _start_dash() -> void:
 	attack_area.monitoring = false
 	velocity = Vector2(facing * DASH_SPEED, 0.0)
 	sprite.play("dash")
+	dash_sfx.play()
 
 
 func _start_attack() -> void:
@@ -289,6 +308,7 @@ func _try_heal() -> void:
 		return
 	energy -= 1
 	energy_changed.emit(energy, max_energy)
+	healing_sfx.play()
 
 
 func _on_healing_animation_finished() -> void:
@@ -331,6 +351,9 @@ func die() -> void:
 	for collision_shape in find_children("CollisionShape2D", "CollisionShape2D", true, false):
 		collision_shape.set_deferred("disabled", true)
 	died.emit(self)
+	if run_sfx.playing:
+		run_sfx.stop()
+	dead_sfx.play()
 	sprite.play("death")
 
 
@@ -370,6 +393,7 @@ func respawn(at: Vector2) -> void:
 		collision_shape.set_deferred("disabled", false)
 	sprite.modulate = Color.WHITE
 	sprite.play("idle")
+	respawn_sfx.play()
 
 
 func _on_animation_finished() -> void:
@@ -387,6 +411,7 @@ func _on_animation_finished() -> void:
 func _update_animation() -> void:
 	if dead:
 		return
+	_update_run_sfx()
 	sprite.flip_h = facing < 0
 	sprite.offset.x = SPRITE_OFFSET_X if facing > 0 else -SPRITE_OFFSET_X
 
@@ -448,6 +473,15 @@ func _update_animation() -> void:
 			return
 		else:
 			sprite.play("idle")
+
+
+func _update_run_sfx() -> void:
+	var should_play := is_on_floor() and not dashing and not attacking and hurt_time <= 0.0 and not _recovering and absf(velocity.x) > 10.0
+	if should_play:
+		if not run_sfx.playing:
+			run_sfx.play()
+	elif run_sfx.playing:
+		run_sfx.stop()
 
 
 func _spawn_hitspark(pos: Vector2, dir: int) -> void:
