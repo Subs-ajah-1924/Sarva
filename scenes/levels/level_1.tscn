@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://coy0m3h8q1sl2" path="res://scenes/enemies/slime.tscn" id="3_slime"]
 [ext_resource type="PackedScene" uid="uid://dudp56ibsecim" path="res://scenes/enemies/goblin.tscn" id="4_goblin"]
 [ext_resource type="PackedScene" uid="uid://b54pjlbir8cd3" path="res://scenes/enemies/skeleton.tscn" id="5_skeleton"]
+[ext_resource type="PackedScene" uid="uid://712j8uwxj11f" path="res://scenes/ui/pause_menu.tscn" id="6_pause_menu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sk5k4"]
 texture = ExtResource("1_ksju7")
@@ -3843,6 +3844,8 @@ offset_left = 3.0
 offset_top = 7.0
 offset_right = 152.0
 offset_bottom = 69.0
+
+[node name="PauseMenu" parent="HUDLayer" unique_id=2081193496 instance=ExtResource("6_pause_menu")]
 
 [node name="Player" parent="." unique_id=2025581617 instance=ExtResource("2_player")]
 position = Vector2(115, 236)

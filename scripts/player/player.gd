@@ -9,6 +9,10 @@ const SPRITE_OFFSET_X := 8.0
 const ATTACK_WINDUP := 0.07
 const ATTACK_ACTIVE := 0.10
 const ATTACK_RECOVERY := 0.25
+const ATTACK2_WINDUP := 0.11
+const ATTACK2_ACTIVE := 0.12
+const ATTACK2_RECOVERY := 0.21
+const ATTACK2_CHAIN_DELAY := 0.09
 const HURT_TIME := 0.35
 const DASH_SPEED := 420.0
 const DASH_TIME := 0.18
@@ -35,6 +39,9 @@ var spawn_position := Vector2.ZERO
 var attacking := false
 var attack_type := 1
 var attack_time := 0.0
+var combo_time_left := 0.0
+var attack2_delay_left := 0.0
+var _attack2_queued := false
 var hit_targets: Array[Node] = []
 var dashing := false
 var dash_time := 0.0
@@ -104,6 +111,7 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if dead:
 		return
+	combo_time_left = maxf(combo_time_left - delta, 0.0)
 	if Input.is_action_just_pressed("heal"):
 		_try_heal()
 	if hurt_time > 0.0:
@@ -134,6 +142,14 @@ func _physics_process(delta: float) -> void:
 		_update_animation()
 		return
 
+	if attack2_delay_left > 0.0:
+		attack2_delay_left = maxf(attack2_delay_left - delta, 0.0)
+		if attack2_delay_left <= 0.0 and _attack2_queued:
+			if is_on_floor():
+				_start_attack(2)
+				return
+			_attack2_queued = false
+
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -161,8 +177,11 @@ func _physics_process(delta: float) -> void:
 		_update_animation()
 		return
 
-	if Input.is_action_just_pressed("attack") and is_on_floor():
-		_start_attack()
+	if Input.is_action_just_pressed("attack") and is_on_floor() and attack2_delay_left <= 0.0:
+		if combo_time_left > 0.0 and _attack_done:
+			_start_attack(2)
+		else:
+			_start_attack(1)
 		return
 
 	if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -203,6 +222,9 @@ func _start_dash() -> void:
 	is_invulnerable = true
 	dash_cooldown = DASH_COOLDOWN
 	attacking = false
+	_attack2_queued = false
+	combo_time_left = 0.0
+	attack2_delay_left = 0.0
 	_slide_ending = false
 	attack_area.monitoring = false
 	velocity = Vector2(facing * DASH_SPEED, 0.0)
@@ -210,14 +232,18 @@ func _start_dash() -> void:
 	dash_sfx.play()
 
 
-func _start_attack() -> void:
+func _start_attack(type: int) -> void:
 	attacking = true
+	attack_type = type
 	attack_time = 0.0
+	combo_time_left = 0.0
+	attack2_delay_left = 0.0
 	hit_targets.clear()
 	_hit_this_attack = false
 	_hitstop_done = false
 	_attack_done = false
-	sprite.play("attack")
+	_attack2_queued = false
+	sprite.play("attack2" if attack_type == 2 else "attack")
 	attack_area.position.x = 20.0 * facing
 	attack_area.monitoring = false
 
@@ -231,7 +257,13 @@ func _process_attack(delta: float) -> void:
 	attack_time += delta
 	velocity.x = move_toward(velocity.x, 0.0, FRICTION * delta)
 
-	var in_window := attack_time >= ATTACK_WINDUP and attack_time <= ATTACK_WINDUP + ATTACK_ACTIVE
+	if attack_type == 1 and Input.is_action_just_pressed("attack"):
+		_attack2_queued = true
+
+	var windup := ATTACK2_WINDUP if attack_type == 2 else ATTACK_WINDUP
+	var active := ATTACK2_ACTIVE if attack_type == 2 else ATTACK_ACTIVE
+	var recovery := ATTACK2_RECOVERY if attack_type == 2 else ATTACK_RECOVERY
+	var in_window := attack_time >= windup and attack_time <= windup + active
 	attack_area.monitoring = in_window
 	if in_window:
 		for body in attack_area.get_overlapping_bodies():
@@ -241,10 +273,16 @@ func _process_attack(delta: float) -> void:
 			if body.take_hit(facing, 1):
 				_on_hit(body)
 
-	if attack_time >= ATTACK_WINDUP + ATTACK_ACTIVE + ATTACK_RECOVERY:
+	if attack_time >= windup + active + recovery:
 		_attack_done = true
-		attacking = false
 		attack_area.monitoring = false
+		if attack_type == 1 and _attack2_queued:
+			attacking = false
+			attack2_delay_left = ATTACK2_CHAIN_DELAY
+		else:
+			attacking = false
+			if attack_type == 1:
+				combo_time_left = COMBO_WINDOW
 
 
 func _on_hit(enemy: Node) -> void:
@@ -283,6 +321,9 @@ func take_hit(direction: int, damage: int = 1) -> bool:
 	invulnerability_time = post_hit_invulnerability
 	hurt_time = HURT_TIME
 	attacking = false
+	_attack2_queued = false
+	combo_time_left = 0.0
+	attack2_delay_left = 0.0
 	_recovering = false
 	attack_area.monitoring = false
 	velocity = Vector2(direction * 150.0, -120.0)
@@ -335,6 +376,9 @@ func die() -> void:
 	dead = true
 	dashing = false
 	attacking = false
+	_attack2_queued = false
+	combo_time_left = 0.0
+	attack2_delay_left = 0.0
 	hurt_time = 0.0
 	_recovering = false
 	attack_time = 0.0
@@ -366,6 +410,9 @@ func respawn(at: Vector2) -> void:
 	energy_changed.emit(energy, max_energy)
 	velocity = Vector2.ZERO
 	attacking = false
+	_attack2_queued = false
+	combo_time_left = 0.0
+	attack2_delay_left = 0.0
 	dashing = false
 	hurt_time = 0.0
 	attack_time = 0.0
@@ -403,9 +450,8 @@ func _on_animation_finished() -> void:
 	if sprite.animation == "knockback_recover":
 		_recovering = false
 		return
-	if sprite.animation == "attack":
-		attacking = false
-		attack_area.monitoring = false
+	if sprite.animation in ["attack", "attack2"]:
+		return
 
 
 func _update_animation() -> void:
@@ -431,8 +477,9 @@ func _update_animation() -> void:
 			sprite.play("slide_start")
 		return
 	if attacking:
-		if sprite.animation != "attack":
-			sprite.play("attack")
+		var attack_animation := "attack2" if attack_type == 2 else "attack"
+		if sprite.animation != attack_animation:
+			sprite.play(attack_animation)
 		return
 	if not is_on_floor():
 		_apex_played = _apex_played or sprite.animation == "jump_apex"

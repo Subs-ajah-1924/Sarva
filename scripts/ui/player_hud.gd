@@ -19,10 +19,13 @@ var max_energy := 5
 @onready var health_track: Sprite2D = get_node_or_null("HealthbarTrack")
 @onready var health_frame: Sprite2D = get_node_or_null("HealthbarTrack/HealthbarFrame")
 @onready var health_fill: Sprite2D = get_node_or_null("HealthbarTrack/HealthbarFill")
+@onready var pause_button: Button = get_node_or_null("PauseButton")
 @onready var energy_frame: Sprite2D = get_node_or_null("HandsFill/HandsFrame")
 @onready var energy_fill: Sprite2D = get_node_or_null("HandsFill")
 
 func _ready() -> void:
+	if pause_button:
+		pause_button.pressed.connect(_open_pause_menu)
 	if health_frame:
 		health_frame.texture = HEALTH_FRAME
 	if energy_frame:
@@ -35,6 +38,11 @@ func _ready() -> void:
 		energy_fill.region_enabled = true
 	_update_health()
 	_update_energy()
+
+func _open_pause_menu() -> void:
+	var pause_menu := get_tree().get_first_node_in_group("pause_menu")
+	if pause_menu and pause_menu.has_method("open_menu"):
+		pause_menu.call("open_menu")
 
 func set_health(current: int, maximum: int) -> void:
 	max_health = maxi(maximum, 1)

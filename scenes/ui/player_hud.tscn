@@ -70,3 +70,13 @@ texture = ExtResource("9_7l16x")
 position = Vector2(443.99997, 167)
 scale = Vector2(0.26215297, 0.26215297)
 texture = ExtResource("10_gi43h")
+
+[node name="PauseButton" type="Button" parent="."]
+offset_left = 432.0
+offset_top = 0.0
+offset_right = 480.0
+offset_bottom = 42.0
+flat = true
+focus_mode = 0
+mouse_default_cursor_shape = 2
+modulate = Color(1, 1, 1, 0)

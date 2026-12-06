@@ -293,3 +293,13 @@ offset_right = 140.0
 offset_bottom = 186.0
 text = "SETTINGS"
 label_settings = SubResource("LabelSettings_body")
+
+[node name="StartButton" type="Button" parent="."]
+offset_left = 46.0
+offset_top = 136.0
+offset_right = 184.0
+offset_bottom = 166.0
+flat = true
+focus_mode = 0
+mouse_default_cursor_shape = 2
+modulate = Color(1, 1, 1, 0)
