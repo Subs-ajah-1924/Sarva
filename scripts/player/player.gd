@@ -413,7 +413,9 @@ func _update_animation() -> void:
 		return
 	_update_run_sfx()
 	sprite.flip_h = facing < 0
-	sprite.offset.x = SPRITE_OFFSET_X if facing > 0 else -SPRITE_OFFSET_X
+	# Keep the sprite origin aligned with the collision body in both directions.
+	# flip_h mirrors the artwork; shifting offset as well makes it drift left.
+	sprite.offset.x = SPRITE_OFFSET_X
 
 	if hurt_time > 0.0:
 		if sprite.animation != "hurt": sprite.play("hurt")
