@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://h4jn0xenvlbi" path="res://assets/sprites/ui/buttons/sound_on.png" id="6_7yca1"]
 [ext_resource type="Texture2D" uid="uid://gtdt58ihul7w" path="res://assets/sprites/ui/buttons/exit.png" id="7_lrbnh"]
 [ext_resource type="FontFile" uid="uid://ddvcrr3n7yk7l" path="res://assets/fonts/PressStart2P-Regular.ttf" id="8_2rlsb"]
-[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="9_pause_script"]
+[ext_resource type="Script" uid="uid://bstx5e87xv815" path="res://scripts/ui/pause_menu.gd" id="9_pause_script"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_s0qkp"]
 font = ExtResource("8_2rlsb")
@@ -27,7 +27,6 @@ font = ExtResource("8_2rlsb")
 font_size = 10
 
 [node name="PauseMenu" type="Control" unique_id=1445967377]
-visible = false
 process_mode = 2
 layout_mode = 3
 anchors_preset = 15
@@ -112,11 +111,31 @@ offset_bottom = 50.0
 text = "Restart"
 label_settings = SubResource("LabelSettings_h2il1")
 
-[node name="CloseButton" type="Button" parent="."]
+[node name="CloseButton" type="Button" parent="." unique_id=1365957080]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
 offset_left = 124.0
-offset_top = 0.0
 offset_right = 154.0
 offset_bottom = 30.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="RestartButton" type="Button" parent="."]
+offset_left = 12.0
+offset_top = 28.0
+offset_right = 120.0
+offset_bottom = 56.0
+flat = true
+focus_mode = 0
+mouse_default_cursor_shape = 2
+modulate = Color(1, 1, 1, 0)
+
+[node name="ExitButton" type="Button" parent="."]
+offset_left = 12.0
+offset_top = 73.0
+offset_right = 100.0
+offset_bottom = 98.0
 flat = true
 focus_mode = 0
 mouse_default_cursor_shape = 2

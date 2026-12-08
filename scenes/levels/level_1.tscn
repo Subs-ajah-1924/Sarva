@@ -3827,6 +3827,9 @@ size = Vector2(32, 144)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s0qkp"]
 size = Vector2(32, 256)
 
+[sub_resource type="RectangleShape2D" id="TouchButtonShape"]
+size = Vector2(54, 54)
+
 [node name="Level1" type="Node2D" unique_id=1515275263]
 
 [node name="BG" type="TileMapLayer" parent="." unique_id=155633937]
@@ -3846,6 +3849,24 @@ offset_right = 152.0
 offset_bottom = 69.0
 
 [node name="PauseMenu" parent="HUDLayer" unique_id=2081193496 instance=ExtResource("6_pause_menu")]
+
+[node name="AttackTouch" type="TouchScreenButton" parent="HUDLayer"]
+position = Vector2(440, 234)
+shape = SubResource("TouchButtonShape")
+action = "attack"
+passby_press = true
+
+[node name="DashTouch" type="TouchScreenButton" parent="HUDLayer"]
+position = Vector2(375, 241)
+shape = SubResource("TouchButtonShape")
+action = "dash"
+passby_press = true
+
+[node name="JumpTouch" type="TouchScreenButton" parent="HUDLayer"]
+position = Vector2(447, 174)
+shape = SubResource("TouchButtonShape")
+action = "jump"
+passby_press = true
 
 [node name="Player" parent="." unique_id=2025581617 instance=ExtResource("2_player")]
 position = Vector2(115, 236)

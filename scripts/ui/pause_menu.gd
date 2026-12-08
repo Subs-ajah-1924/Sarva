@@ -2,16 +2,23 @@ extends Control
 
 const OPEN_DURATION := 0.18
 const CLOSED_SCALE := Vector2(0.92, 0.92)
+const RESTART_CONFIRMATION := preload("res://scenes/ui/sure-restart.tscn")
+const QUIT_CONFIRMATION := preload("res://scenes/ui/sure-quit.tscn")
 
 var _transitioning := false
+var _confirmation: Control
 
 @onready var close_button: Button = $CloseButton
+@onready var restart_button: Button = $RestartButton
+@onready var exit_button: Button = $ExitButton
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	add_to_group("pause_menu")
 	close_button.pressed.connect(close_menu)
+	restart_button.pressed.connect(_show_restart_confirmation)
+	exit_button.pressed.connect(_show_quit_confirmation)
 	hide()
 
 
@@ -50,7 +57,50 @@ func _finish_close() -> void:
 	get_tree().paused = false
 
 
+func _show_restart_confirmation() -> void:
+	_show_confirmation(RESTART_CONFIRMATION, _confirm_restart)
+
+
+func _show_quit_confirmation() -> void:
+	_show_confirmation(QUIT_CONFIRMATION, _confirm_quit)
+
+
+func _show_confirmation(scene: PackedScene, confirm_action: Callable) -> void:
+	if _transitioning or is_instance_valid(_confirmation):
+		return
+	_confirmation = scene.instantiate() as Control
+	_confirmation.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	_confirmation.confirmed.connect(confirm_action)
+	_confirmation.cancelled.connect(_cancel_confirmation)
+	get_parent().add_child(_confirmation)
+
+
+func _cancel_confirmation() -> void:
+	if is_instance_valid(_confirmation):
+		_confirmation.queue_free()
+	_confirmation = null
+
+
+func _confirm_restart() -> void:
+	_cancel_confirmation()
+	get_tree().paused = false
+	var error := get_tree().reload_current_scene()
+	if error != OK:
+		push_error("Gagal memulai ulang level: %s" % error_string(error))
+
+
+func _confirm_quit() -> void:
+	_cancel_confirmation()
+	get_tree().paused = false
+	var error := get_tree().change_scene_to_file("res://scenes/ui/main-menu.tscn")
+	if error != OK:
+		push_error("Gagal kembali ke main menu: %s" % error_string(error))
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("pause") and not _transitioning:
-		close_menu()
+		if is_instance_valid(_confirmation):
+			_cancel_confirmation()
+		else:
+			close_menu()
 		get_viewport().set_input_as_handled()

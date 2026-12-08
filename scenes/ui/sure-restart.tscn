@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://db3qf2qy1d5rp"]
+
+[ext_resource type="Texture2D" uid="uid://o6hj65uhexel" path="res://assets/sprites/ui/buttons/pause-menu.png" id="1_mdmie"]
+[ext_resource type="Texture2D" uid="uid://b0jhaffgeleey" path="res://assets/sprites/ui/buttons/close.png" id="2_scqjx"]
+[ext_resource type="Texture2D" uid="uid://b36h746200jh7" path="res://assets/sprites/ui/buttons/restart.png" id="3_jxmtv"]
+[ext_resource type="FontFile" uid="uid://ddvcrr3n7yk7l" path="res://assets/fonts/PressStart2P-Regular.ttf" id="4_dpa46"]
+[ext_resource type="Script" path="res://scripts/ui/confirmation_prompt.gd" id="5_confirmation_script"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_s0qkp"]
+font = ExtResource("4_dpa46")
+font_size = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_nq4s8"]
+font = ExtResource("4_dpa46")
+font_size = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_h2il1"]
+font = ExtResource("4_dpa46")
+font_size = 5
+
+[node name="Control" type="Control" unique_id=773755521]
+script = ExtResource("5_confirmation_script")
+confirm_sprite_path = NodePath("PauseMenu/Restart")
+cancel_sprite_path = NodePath("PauseMenu/Close")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseMenu" type="Sprite2D" parent="." unique_id=1139004319]
+position = Vector2(247.00002, 120)
+scale = Vector2(0.19090606, 0.13690473)
+texture = ExtResource("1_mdmie")
+
+[node name="Restart" type="Sprite2D" parent="PauseMenu" unique_id=1553287000]
+position = Vector2(-120.47815, 7.3043823)
+scale = Vector2(5.238178, 7.304349)
+texture = ExtResource("3_jxmtv")
+
+[node name="Close" type="Sprite2D" parent="PauseMenu" unique_id=1959796230]
+position = Vector2(120.47803, 7.3043823)
+scale = Vector2(5.238178, 7.304349)
+texture = ExtResource("2_scqjx")
+
+[node name="Label" type="Label" parent="." unique_id=599404397]
+layout_mode = 0
+offset_left = 223.0
+offset_top = 101.0
+offset_right = 276.0
+offset_bottom = 106.0
+text = "Are you sure?"
+label_settings = SubResource("LabelSettings_s0qkp")
+
+[node name="Label2" type="Label" parent="." unique_id=1526229364]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 131.0
+offset_right = 287.0
+offset_bottom = 138.0
+text = "cancel"
+label_settings = SubResource("LabelSettings_nq4s8")
+
+[node name="Label3" type="Label" parent="." unique_id=508388592]
+layout_mode = 0
+offset_left = 207.0
+offset_top = 131.0
+offset_right = 243.0
+offset_bottom = 137.0
+text = "restart"
+label_settings = SubResource("LabelSettings_h2il1")
