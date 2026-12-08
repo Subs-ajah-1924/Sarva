@@ -9,6 +9,9 @@ size = Vector2(14, 33)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
 size = Vector2(22, 18)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_attack2"]
+size = Vector2(30, 20)
+
 [node name="Player" type="CharacterBody2D" unique_id=187712581 groups=["player"]]
 collision_mask = 3
 floor_max_angle = 0.907571
@@ -73,3 +76,8 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=1968611847]
 position = Vector2(3, 0)
 shape = SubResource("RectangleShape2D_attack")
+
+[node name="Attack2CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+position = Vector2(4, 0)
+shape = SubResource("RectangleShape2D_attack2")
+disabled = true

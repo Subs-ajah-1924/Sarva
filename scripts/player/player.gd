@@ -12,7 +12,7 @@ const ATTACK_RECOVERY := 0.25
 const ATTACK2_WINDUP := 0.11
 const ATTACK2_ACTIVE := 0.12
 const ATTACK2_RECOVERY := 0.21
-const ATTACK2_CHAIN_DELAY := 0.09
+const ATTACK_CHAIN_DELAY := 0.09
 const HURT_TIME := 0.35
 const DASH_SPEED := 420.0
 const DASH_TIME := 0.18
@@ -40,8 +40,8 @@ var attacking := false
 var attack_type := 1
 var attack_time := 0.0
 var combo_time_left := 0.0
-var attack2_delay_left := 0.0
-var _attack2_queued := false
+var attack_chain_delay_left := 0.0
+var _attack_buffered := false
 var hit_targets: Array[Node] = []
 var dashing := false
 var dash_time := 0.0
@@ -62,6 +62,8 @@ var shake_amp := 0.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var attack_area: Area2D = $AttackHitbox
+@onready var attack1_shape: CollisionShape2D = $AttackHitbox/CollisionShape2D
+@onready var attack2_shape: CollisionShape2D = $AttackHitbox/Attack2CollisionShape2D
 @onready var camera: Camera2D = $Camera2D
 @onready var hit_sfx: AudioStreamPlayer = $HitSfx
 @onready var miss_sfx: AudioStreamPlayer = $MissSfx
@@ -142,13 +144,13 @@ func _physics_process(delta: float) -> void:
 		_update_animation()
 		return
 
-	if attack2_delay_left > 0.0:
-		attack2_delay_left = maxf(attack2_delay_left - delta, 0.0)
-		if attack2_delay_left <= 0.0 and _attack2_queued:
+	if attack_chain_delay_left > 0.0:
+		attack_chain_delay_left = maxf(attack_chain_delay_left - delta, 0.0)
+		if attack_chain_delay_left <= 0.0 and _attack_buffered:
 			if is_on_floor():
-				_start_attack(2)
+				_start_attack(2 if attack_type == 1 else 1)
 				return
-			_attack2_queued = false
+			_attack_buffered = false
 
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -177,9 +179,9 @@ func _physics_process(delta: float) -> void:
 		_update_animation()
 		return
 
-	if Input.is_action_just_pressed("attack") and is_on_floor() and attack2_delay_left <= 0.0:
+	if Input.is_action_just_pressed("attack") and is_on_floor() and attack_chain_delay_left <= 0.0:
 		if combo_time_left > 0.0 and _attack_done:
-			_start_attack(2)
+			_start_attack(2 if attack_type == 1 else 1)
 		else:
 			_start_attack(1)
 		return
@@ -222,9 +224,9 @@ func _start_dash() -> void:
 	is_invulnerable = true
 	dash_cooldown = DASH_COOLDOWN
 	attacking = false
-	_attack2_queued = false
+	_attack_buffered = false
 	combo_time_left = 0.0
-	attack2_delay_left = 0.0
+	attack_chain_delay_left = 0.0
 	_slide_ending = false
 	attack_area.monitoring = false
 	velocity = Vector2(facing * DASH_SPEED, 0.0)
@@ -237,14 +239,18 @@ func _start_attack(type: int) -> void:
 	attack_type = type
 	attack_time = 0.0
 	combo_time_left = 0.0
-	attack2_delay_left = 0.0
+	attack_chain_delay_left = 0.0
 	hit_targets.clear()
 	_hit_this_attack = false
 	_hitstop_done = false
 	_attack_done = false
-	_attack2_queued = false
+	_attack_buffered = false
 	sprite.play("attack2" if attack_type == 2 else "attack")
 	attack_area.position.x = 20.0 * facing
+	attack1_shape.position.x = 3.0 * facing
+	attack2_shape.position.x = 4.0 * facing
+	attack1_shape.set_deferred("disabled", attack_type == 2)
+	attack2_shape.set_deferred("disabled", attack_type == 1)
 	attack_area.monitoring = false
 
 	hit_sfx.stream = load("res://assets/audio/sfx/char/keno damage.mp3")
@@ -257,8 +263,8 @@ func _process_attack(delta: float) -> void:
 	attack_time += delta
 	velocity.x = move_toward(velocity.x, 0.0, FRICTION * delta)
 
-	if attack_type == 1 and Input.is_action_just_pressed("attack"):
-		_attack2_queued = true
+	if Input.is_action_just_pressed("attack"):
+		_attack_buffered = true
 
 	var windup := ATTACK2_WINDUP if attack_type == 2 else ATTACK_WINDUP
 	var active := ATTACK2_ACTIVE if attack_type == 2 else ATTACK_ACTIVE
@@ -276,13 +282,14 @@ func _process_attack(delta: float) -> void:
 	if attack_time >= windup + active + recovery:
 		_attack_done = true
 		attack_area.monitoring = false
-		if attack_type == 1 and _attack2_queued:
+		attack1_shape.set_deferred("disabled", true)
+		attack2_shape.set_deferred("disabled", true)
+		if _attack_buffered:
 			attacking = false
-			attack2_delay_left = ATTACK2_CHAIN_DELAY
+			attack_chain_delay_left = ATTACK_CHAIN_DELAY
 		else:
 			attacking = false
-			if attack_type == 1:
-				combo_time_left = COMBO_WINDOW
+			combo_time_left = COMBO_WINDOW
 
 
 func _on_hit(enemy: Node) -> void:
@@ -321,9 +328,9 @@ func take_hit(direction: int, damage: int = 1) -> bool:
 	invulnerability_time = post_hit_invulnerability
 	hurt_time = HURT_TIME
 	attacking = false
-	_attack2_queued = false
+	_attack_buffered = false
 	combo_time_left = 0.0
-	attack2_delay_left = 0.0
+	attack_chain_delay_left = 0.0
 	_recovering = false
 	attack_area.monitoring = false
 	velocity = Vector2(direction * 150.0, -120.0)
@@ -376,9 +383,9 @@ func die() -> void:
 	dead = true
 	dashing = false
 	attacking = false
-	_attack2_queued = false
+	_attack_buffered = false
 	combo_time_left = 0.0
-	attack2_delay_left = 0.0
+	attack_chain_delay_left = 0.0
 	hurt_time = 0.0
 	_recovering = false
 	attack_time = 0.0
@@ -410,9 +417,9 @@ func respawn(at: Vector2) -> void:
 	energy_changed.emit(energy, max_energy)
 	velocity = Vector2.ZERO
 	attacking = false
-	_attack2_queued = false
+	_attack_buffered = false
 	combo_time_left = 0.0
-	attack2_delay_left = 0.0
+	attack_chain_delay_left = 0.0
 	dashing = false
 	hurt_time = 0.0
 	attack_time = 0.0
@@ -438,6 +445,7 @@ func respawn(at: Vector2) -> void:
 	collision_mask = 3
 	for collision_shape in find_children("CollisionShape2D", "CollisionShape2D", true, false):
 		collision_shape.set_deferred("disabled", false)
+	attack2_shape.set_deferred("disabled", true)
 	sprite.modulate = Color.WHITE
 	sprite.play("idle")
 	respawn_sfx.play()

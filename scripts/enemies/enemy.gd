@@ -11,6 +11,7 @@ signal died(enemy: Enemy)
 @export var move_speed := 45.0
 @export var detection_range := 140.0
 @export var attack_range := 30.0
+@export var vertical_attack_tolerance := 24.0
 @export var cooldown := 1.4
 @export var windup := 0.3
 @export var active_time := 0.2
@@ -32,6 +33,8 @@ var hurt_time := 0.0
 var invulnerable := 0.0
 var hit_done := false
 var attack_result_played := false
+var attack_sfx_played := false
+var attack_offset_x := 15.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var attack_area: Area2D = $AttackHitbox
@@ -41,6 +44,7 @@ var attack_result_played := false
 
 
 func _ready() -> void:
+	attack_offset_x = absf(attack_area.position.x)
 	health = max_health
 	health_changed.connect(health_bar.set_health)
 	health_changed.emit(health, max_health)
@@ -74,8 +78,15 @@ func _physics_process(delta: float) -> void:
 	if player != null and is_instance_valid(player):
 		var dx := player.global_position.x - global_position.x
 		var distance := absf(dx)
-		if distance <= attack_range and attack_cooldown <= 0.0 and is_on_floor():
-			_start_attack(signf(dx))
+		var attack_direction := 1 if dx > 0.0 else -1
+		var vertical_distance := absf(player.global_position.y - global_position.y)
+		var hitbox_reach := _get_attack_start_distance(attack_direction)
+		var player_in_attack_range := distance <= minf(attack_range, hitbox_reach) and vertical_distance <= vertical_attack_tolerance
+		if player_in_attack_range and is_on_floor():
+			if attack_cooldown <= 0.0:
+				_start_attack(float(attack_direction))
+			else:
+				velocity.x = move_toward(velocity.x, 0.0, 600.0 * delta)
 		elif distance <= detection_range:
 			facing = 1 if dx > 0.0 else -1
 			velocity.x = move_toward(velocity.x, facing * move_speed, 600.0 * delta)
@@ -94,12 +105,38 @@ func _start_attack(direction: float) -> void:
 	attack_cooldown = cooldown
 	hit_done = false
 	attack_result_played = false
+	attack_sfx_played = false
+	velocity.x = 0.0
 	facing = 1 if direction > 0.0 else -1
-	attack_area.position.x = 15.0 * facing
+	attack_area.position.x = attack_offset_x * facing
+	var attack_shape := attack_area.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if attack_shape:
+		attack_shape.position.x = -absf(attack_shape.position.x) * facing
 	attack_area.monitoring = false
 	sprite.play("attack")
-	if attack_sfx and attack_sfx.stream:
+	# Slime sounds mark the beginning of its attack. Sword swings sync to windup.
+	if not use_sword_result_sounds and attack_sfx and attack_sfx.stream:
 		attack_sfx.play()
+		attack_sfx_played = true
+
+
+func _get_attack_start_distance(direction: int) -> float:
+	if player == null or not is_instance_valid(player):
+		return attack_range
+	var attack_shape := attack_area.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	var target_shape := player.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if attack_shape == null or target_shape == null:
+		return attack_range
+	if attack_shape.shape == null or target_shape.shape == null:
+		return attack_range
+	if not (attack_shape.shape is RectangleShape2D) or not (target_shape.shape is RectangleShape2D):
+		return attack_range
+
+	var attack_rect := attack_shape.shape as RectangleShape2D
+	var target_rect := target_shape.shape as RectangleShape2D
+	var enemy_forward_edge := attack_offset_x - absf(attack_shape.position.x) + attack_rect.size.x * 0.5
+	var target_near_edge := direction * target_shape.position.x - target_rect.size.x * 0.5
+	return maxf(0.0, enemy_forward_edge - target_near_edge - 1.0)
 
 
 func _update_attack(delta: float) -> void:
@@ -107,6 +144,10 @@ func _update_attack(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, 0.0, 800.0 * delta)
 
 	var in_window := attack_time >= windup and attack_time <= windup + active_time
+	if attack_time >= windup and not attack_sfx_played:
+		attack_sfx_played = true
+		if attack_sfx and attack_sfx.stream:
+			attack_sfx.play()
 	attack_area.monitoring = in_window
 	if in_window and not hit_done:
 		for body in attack_area.get_overlapping_bodies():
