@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://btphi1o1oivbq" path="res://scripts/enemies/enemy.gd" id="1_script"]
 [ext_resource type="SpriteFrames" uid="uid://ddv5ca5iu6nfj" path="res://assets/sprites/enemies/skeleton_frames.tres" id="2_frames"]
 [ext_resource type="PackedScene" path="res://scenes/ui/world_health_bar.tscn" id="3_health_bar"]
+[ext_resource type="AudioStreamWAV" uid="uid://dqhxdopj1k04m" path="res://assets/audio/sfx/sword/basic attack rk keno.wav" id="4_attack_sfx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(18, 36)
@@ -21,6 +22,14 @@ windup = 0.35
 knockback_speed = 110.0
 max_health = 4
 attack_damage = 1
+use_sword_result_sounds = true
+
+[node name="AttackSfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_attack_sfx")
+volume_db = -2.0
+
+[node name="HitSfx" type="AudioStreamPlayer2D" parent="."]
+volume_db = -2.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1911474953]
 position = Vector2(-4.7683716e-07, -1.1920929e-07)

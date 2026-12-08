@@ -1,6 +1,8 @@
 extends CharacterBody2D
 class_name Enemy
 
+const SWORD_HIT_SOUND := preload("res://assets/audio/sfx/char/keno damage.mp3")
+
 # Shared melee enemy behavior. Tune per enemy through exported values.
 
 signal health_changed(current: int, maximum: int)
@@ -17,6 +19,7 @@ signal died(enemy: Enemy)
 @export var max_health := 2
 @export var attack_damage := 1
 @export var invulnerability_duration := 0.5
+@export var use_sword_result_sounds := false
 
 var player: Node2D
 var health: int
@@ -28,10 +31,13 @@ var attack_cooldown := 0.0
 var hurt_time := 0.0
 var invulnerable := 0.0
 var hit_done := false
+var attack_result_played := false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var attack_area: Area2D = $AttackHitbox
 @onready var health_bar: Node2D = $WorldHealthBar
+@onready var attack_sfx: AudioStreamPlayer2D = get_node_or_null("AttackSfx")
+@onready var hit_sfx: AudioStreamPlayer2D = get_node_or_null("HitSfx")
 
 
 func _ready() -> void:
@@ -87,10 +93,13 @@ func _start_attack(direction: float) -> void:
 	attack_time = 0.0
 	attack_cooldown = cooldown
 	hit_done = false
+	attack_result_played = false
 	facing = 1 if direction > 0.0 else -1
 	attack_area.position.x = 15.0 * facing
 	attack_area.monitoring = false
 	sprite.play("attack")
+	if attack_sfx and attack_sfx.stream:
+		attack_sfx.play()
 
 
 func _update_attack(delta: float) -> void:
@@ -104,7 +113,17 @@ func _update_attack(delta: float) -> void:
 			if body.has_method("take_hit"):
 				if body.take_hit(facing, attack_damage):
 					hit_done = true
+					attack_result_played = true
+					if use_sword_result_sounds and hit_sfx:
+						if attack_sfx:
+							attack_sfx.stop()
+						hit_sfx.stream = SWORD_HIT_SOUND
+						hit_sfx.play()
 					break
+
+	if attack_time > windup + active_time and not attack_result_played:
+		attack_result_played = true
+		attack_area.monitoring = false
 
 
 func take_hit(direction: int, damage: int = 1) -> bool:
