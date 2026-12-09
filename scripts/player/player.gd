@@ -18,6 +18,9 @@ const DASH_SPEED := 420.0
 const DASH_TIME := 0.18
 const DASH_INVULNERABILITY_TIME := DASH_TIME
 const DASH_COOLDOWN := 0.6
+const AIR_DASH_RUN_SPEED_SCALE := 4.0
+const AIR_DASH_TRAIL_INTERVAL := 0.035
+const AIR_DASH_TRAIL_LIFETIME := 0.18
 const COMBO_WINDOW := 0.35
 
 signal health_changed(current: int, maximum: int)
@@ -44,6 +47,8 @@ var attack_chain_delay_left := 0.0
 var _attack_buffered := false
 var hit_targets: Array[Node] = []
 var dashing := false
+var _dash_started_in_air := false
+var _air_dash_trail_timer := 0.0
 var dash_time := 0.0
 var dash_cooldown := 0.0
 var _hit_this_attack := false
@@ -135,9 +140,15 @@ func _physics_process(delta: float) -> void:
 
 	if dashing:
 		dash_time -= delta
+		if _dash_started_in_air:
+			_air_dash_trail_timer -= delta
+			if _air_dash_trail_timer <= 0.0:
+				_spawn_air_dash_trail()
+				_air_dash_trail_timer = AIR_DASH_TRAIL_INTERVAL
 		velocity = Vector2(facing * DASH_SPEED, 0.0)
 		if dash_time <= 0.0:
 			dashing = false
+			sprite.speed_scale = 1.0
 			if invulnerability_time <= 0.0:
 				is_invulnerable = false
 		move_and_slide()
@@ -215,6 +226,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _start_dash() -> void:
+	_dash_started_in_air = not is_on_floor()
 	var direction := Input.get_axis("move_left", "move_right")
 	if direction != 0.0:
 		facing = 1 if direction > 0.0 else -1
@@ -230,8 +242,39 @@ func _start_dash() -> void:
 	_slide_ending = false
 	attack_area.monitoring = false
 	velocity = Vector2(facing * DASH_SPEED, 0.0)
-	sprite.play("dash")
+	if _dash_started_in_air:
+		sprite.speed_scale = AIR_DASH_RUN_SPEED_SCALE
+		sprite.play("run")
+		_air_dash_trail_timer = AIR_DASH_TRAIL_INTERVAL
+		_spawn_air_dash_trail()
+	else:
+		sprite.speed_scale = 1.0
+		sprite.play("dash")
 	dash_sfx.play()
+
+
+func _spawn_air_dash_trail() -> void:
+	var texture := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	if texture == null:
+		return
+
+	var trail := Sprite2D.new()
+	trail.texture = texture
+	trail.centered = true
+	trail.offset = sprite.offset
+	trail.flip_h = sprite.flip_h
+	trail.z_index = sprite.z_index - 1
+	trail.modulate = Color(0.35, 0.9, 1.0, 0.42)
+	var trail_parent := get_parent()
+	if trail_parent == null:
+		return
+	trail_parent.add_child(trail)
+	trail.global_position = sprite.global_position
+	trail.global_scale = sprite.global_scale
+
+	var fade := create_tween()
+	fade.tween_property(trail, "modulate:a", 0.0, AIR_DASH_TRAIL_LIFETIME)
+	fade.tween_callback(trail.queue_free)
 
 
 func _start_attack(type: int) -> void:
@@ -479,6 +522,12 @@ func _update_animation() -> void:
 			sprite.play("knockback_recover")
 		return
 	if dashing:
+		if _dash_started_in_air:
+			sprite.speed_scale = AIR_DASH_RUN_SPEED_SCALE
+			if sprite.animation != "run":
+				sprite.play("run")
+			return
+		sprite.speed_scale = 1.0
 		if sprite.animation == "slide_start" and not sprite.is_playing():
 			sprite.play("dash")
 		elif sprite.animation not in ["slide_start", "dash", "slide_end"]:
