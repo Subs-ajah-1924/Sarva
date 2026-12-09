@@ -10,6 +10,9 @@ const ENERGY_FILL_WIDTH := 64.0
 const ENERGY_FILL_HEIGHT := 51.0
 const ENERGY_FILL_BOTTOM := 121.0
 const ENERGY_TEXTURE_HEIGHT := 64.0
+const JOYSTICK_HIT_RADIUS := 58.0
+const JOYSTICK_MAX_DISTANCE := 48.0
+const JOYSTICK_DEADZONE := 0.18
 
 var health := 10
 var max_health := 10
@@ -20,8 +23,12 @@ var max_energy := 5
 @onready var health_frame: Sprite2D = get_node_or_null("HealthbarTrack/HealthbarFrame")
 @onready var health_fill: Sprite2D = get_node_or_null("HealthbarTrack/HealthbarFill")
 @onready var pause_button: Button = get_node_or_null("PauseButton")
+@onready var joystick: Sprite2D = get_node_or_null("Joystick")
 @onready var energy_frame: Sprite2D = get_node_or_null("HandsFill/HandsFrame")
 @onready var energy_fill: Sprite2D = get_node_or_null("HandsFill")
+
+var _joystick_touch_index := -1
+var _joystick_mouse_active := false
 
 func _ready() -> void:
 	if pause_button:
@@ -38,6 +45,69 @@ func _ready() -> void:
 		energy_fill.region_enabled = true
 	_update_health()
 	_update_energy()
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		if event.pressed and _joystick_touch_index == -1 and _is_joystick_start(event.position):
+			_joystick_touch_index = event.index
+			_update_joystick(event.position)
+			get_viewport().set_input_as_handled()
+		elif not event.pressed and event.index == _joystick_touch_index:
+			_release_joystick()
+			get_viewport().set_input_as_handled()
+	elif event is InputEventScreenDrag and event.index == _joystick_touch_index:
+		_update_joystick(event.position)
+		get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if (
+			event.pressed
+			and not _joystick_mouse_active
+			and _joystick_touch_index == -1
+			and _is_joystick_start(event.position)
+		):
+			_joystick_mouse_active = true
+			_update_joystick(event.position)
+			get_viewport().set_input_as_handled()
+		elif not event.pressed and _joystick_mouse_active:
+			_release_joystick()
+			get_viewport().set_input_as_handled()
+	elif event is InputEventMouseMotion and _joystick_mouse_active:
+		_update_joystick(event.position)
+		get_viewport().set_input_as_handled()
+
+func _is_joystick_start(screen_position: Vector2) -> bool:
+	if joystick == null:
+		return false
+	var local_position := get_global_transform_with_canvas().affine_inverse() * screen_position
+	return local_position.distance_to(joystick.position) <= JOYSTICK_HIT_RADIUS
+
+func _update_joystick(screen_position: Vector2) -> void:
+	if joystick == null:
+		return
+	var local_position := get_global_transform_with_canvas().affine_inverse() * screen_position
+	var offset := local_position - joystick.position
+	var raw_axis := clampf(offset.x / JOYSTICK_MAX_DISTANCE, -1.0, 1.0)
+	var direction := signf(raw_axis) if absf(raw_axis) > JOYSTICK_DEADZONE else 0.0
+	Input.action_release("move_left")
+	Input.action_release("move_right")
+	if direction < 0.0:
+		Input.action_press("move_left")
+	elif direction > 0.0:
+		Input.action_press("move_right")
+	joystick.self_modulate = Color(0.7, 1.0, 1.0, 1.0)
+
+func _release_joystick() -> void:
+	var joystick_was_active := _joystick_touch_index >= 0 or _joystick_mouse_active
+	_joystick_touch_index = -1
+	_joystick_mouse_active = false
+	if joystick_was_active:
+		Input.action_release("move_left")
+		Input.action_release("move_right")
+	if joystick:
+		joystick.self_modulate = Color.WHITE
+
+func _exit_tree() -> void:
+	_release_joystick()
 
 func _open_pause_menu() -> void:
 	var pause_menu := get_tree().get_first_node_in_group("pause_menu")
