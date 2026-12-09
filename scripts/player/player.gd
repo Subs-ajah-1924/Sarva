@@ -61,11 +61,13 @@ var _recovering := false
 var _apex_played := false
 var _air_frames := 0
 var _slide_ending := false
+var _stomp_pass_through_enemy: Enemy
 
 var shake_time := 0.0
 var shake_amp := 0.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var body_collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var attack_area: Area2D = $AttackHitbox
 @onready var attack1_shape: CollisionShape2D = $AttackHitbox/CollisionShape2D
 @onready var attack2_shape: CollisionShape2D = $AttackHitbox/Attack2CollisionShape2D
@@ -134,7 +136,7 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("dash") and dash_cooldown <= 0.0:
 		_start_dash()
-		move_and_slide()
+		_move_and_slide_with_stomp_pass_through()
 		_update_animation()
 		return
 
@@ -151,7 +153,7 @@ func _physics_process(delta: float) -> void:
 			sprite.speed_scale = 1.0
 			if invulnerability_time <= 0.0:
 				is_invulnerable = false
-		move_and_slide()
+		_move_and_slide_with_stomp_pass_through()
 		_update_animation()
 		return
 
@@ -168,25 +170,25 @@ func _physics_process(delta: float) -> void:
 
 	if hurt_time > 0.0:
 		velocity.x = move_toward(velocity.x, 0.0, FRICTION * delta)
-		move_and_slide()
+		_move_and_slide_with_stomp_pass_through()
 		_update_animation()
 		return
 	if _recovering:
 		if sprite.animation != "knockback_recover":
 			sprite.play("knockback_recover")
-		move_and_slide()
+		_move_and_slide_with_stomp_pass_through()
 		_update_animation()
 		return
 
 	if Input.is_action_just_pressed("dash") and dash_cooldown <= 0.0:
 		_start_dash()
-		move_and_slide()
+		_move_and_slide_with_stomp_pass_through()
 		_update_animation()
 		return
 
 	if attacking:
 		_process_attack(delta)
-		move_and_slide()
+		_move_and_slide_with_stomp_pass_through()
 		_update_animation()
 		return
 
@@ -221,8 +223,29 @@ func _physics_process(delta: float) -> void:
 	elif is_on_floor():
 		_air_frames = 0
 
-	move_and_slide()
+	_move_and_slide_with_stomp_pass_through()
 	_update_animation()
+
+
+func _move_and_slide_with_stomp_pass_through() -> void:
+	move_and_slide()
+	if is_instance_valid(_stomp_pass_through_enemy):
+		var enemy_shape := _stomp_pass_through_enemy.get_node_or_null("CollisionShape2D") as CollisionShape2D
+		if enemy_shape and enemy_shape.shape and body_collision_shape.shape:
+			var player_bounds: Rect2 = body_collision_shape.global_transform * body_collision_shape.shape.get_rect()
+			var enemy_bounds: Rect2 = enemy_shape.global_transform * enemy_shape.shape.get_rect()
+			if player_bounds.position.y >= enemy_bounds.end.y:
+				remove_collision_exception_with(_stomp_pass_through_enemy)
+				_stomp_pass_through_enemy = null
+		return
+
+	for index in get_slide_collision_count():
+		var collision := get_slide_collision(index)
+		var collider := collision.get_collider()
+		if collision.get_normal().y <= -0.7 and collider is Enemy:
+			_stomp_pass_through_enemy = collider as Enemy
+			add_collision_exception_with(_stomp_pass_through_enemy)
+			break
 
 
 func _start_dash() -> void:

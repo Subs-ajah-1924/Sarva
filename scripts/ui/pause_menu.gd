@@ -2,11 +2,15 @@ extends Control
 
 const OPEN_DURATION := 0.18
 const CLOSED_SCALE := Vector2(0.92, 0.92)
+const DESIGN_SIZE := Vector2(480.0, 270.0)
+const DESIGN_ORIGIN := Vector2(158.0, 78.0)
+const MOBILE_SAFE_MARGIN := 16.0
 const RESTART_CONFIRMATION := preload("res://scenes/ui/sure-restart.tscn")
 const QUIT_CONFIRMATION := preload("res://scenes/ui/sure-quit.tscn")
 
 var _transitioning := false
 var _confirmation: Control
+var _base_layout: Dictionary = {}
 
 @onready var close_button: Button = $CloseButton
 @onready var restart_button: Button = $RestartButton
@@ -19,7 +23,38 @@ func _ready() -> void:
 	close_button.pressed.connect(close_menu)
 	restart_button.pressed.connect(_show_restart_confirmation)
 	exit_button.pressed.connect(_show_quit_confirmation)
+	for child in get_children():
+		if child is Control:
+			_base_layout[child] = {"position": child.position, "scale": child.scale}
+		elif child is Node2D:
+			_base_layout[child] = {"position": child.position, "scale": child.scale}
+	get_viewport().size_changed.connect(_on_viewport_size_changed)
+	_apply_responsive_layout()
 	hide()
+
+
+func _on_viewport_size_changed() -> void:
+	_apply_responsive_layout()
+
+
+func _apply_responsive_layout() -> void:
+	var viewport_size := size
+	if viewport_size.x <= 0.0 or viewport_size.y <= 0.0:
+		viewport_size = get_viewport_rect().size
+	var safe_margin := MOBILE_SAFE_MARGIN if OS.has_feature("mobile") else 0.0
+	var available_width := maxf(viewport_size.x - safe_margin * 2.0, 1.0)
+	var layout_scale := minf(1.0, minf(available_width / DESIGN_SIZE.x, viewport_size.y / DESIGN_SIZE.y))
+	var content_offset := (viewport_size - DESIGN_SIZE * layout_scale) * 0.5
+	for child in _base_layout:
+		var layout: Dictionary = _base_layout[child]
+		var original_position: Vector2 = layout["position"] + DESIGN_ORIGIN
+		var original_scale: Vector2 = layout["scale"]
+		if child is Control:
+			child.position = content_offset + original_position * layout_scale
+			child.scale = original_scale * layout_scale
+		elif child is Node2D:
+			child.position = content_offset + original_position * layout_scale
+			child.scale = original_scale * layout_scale
 
 
 func open_menu() -> void:

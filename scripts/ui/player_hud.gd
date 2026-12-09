@@ -13,6 +13,9 @@ const ENERGY_TEXTURE_HEIGHT := 64.0
 const JOYSTICK_HIT_RADIUS := 58.0
 const JOYSTICK_MAX_DISTANCE := 48.0
 const JOYSTICK_DEADZONE := 0.18
+const DESIGN_VIEWPORT_WIDTH := 480.0
+const MOBILE_RIGHT_SAFE_MARGIN := 16.0
+const HEAL_TOUCH_SIZE := Vector2(96.0, 40.0)
 
 var health := 10
 var max_health := 10
@@ -24,15 +27,30 @@ var max_energy := 5
 @onready var health_fill: Sprite2D = get_node_or_null("HealthbarTrack/HealthbarFill")
 @onready var pause_button: Button = get_node_or_null("PauseButton")
 @onready var joystick: Sprite2D = get_node_or_null("Joystick")
+@onready var pause_icon: Sprite2D = get_node_or_null("HealthbarTrack/Pause")
+@onready var attack_icon: Sprite2D = get_node_or_null("Attack")
+@onready var dash_icon: Sprite2D = get_node_or_null("Dash")
+@onready var jump_icon: Sprite2D = get_node_or_null("Jump")
 @onready var energy_frame: Sprite2D = get_node_or_null("HandsFill/HandsFrame")
 @onready var energy_fill: Sprite2D = get_node_or_null("HandsFill")
 
 var _joystick_touch_index := -1
 var _joystick_mouse_active := false
+var _right_touch_buttons: Array[TouchScreenButton] = []
+var _applied_right_offset := 0.0
 
 func _ready() -> void:
 	if pause_button:
 		pause_button.pressed.connect(_open_pause_menu)
+	var hud_layer := get_parent()
+	if hud_layer:
+		for button_name in ["AttackTouch", "DashTouch", "JumpTouch"]:
+			var touch_button := hud_layer.get_node_or_null(button_name)
+			if touch_button is TouchScreenButton:
+				_right_touch_buttons.append(touch_button)
+	get_viewport().size_changed.connect(_update_responsive_layout)
+	_update_responsive_layout()
+	_create_heal_touch_button()
 	if health_frame:
 		health_frame.texture = HEALTH_FRAME
 	if energy_frame:
@@ -45,6 +63,35 @@ func _ready() -> void:
 		energy_fill.region_enabled = true
 	_update_health()
 	_update_energy()
+
+func _create_heal_touch_button() -> void:
+	if health_track == null:
+		return
+	var touch_button := TouchScreenButton.new()
+	touch_button.name = "HealTouch"
+	touch_button.action = "heal"
+	touch_button.passby_press = true
+	touch_button.visibility_mode = TouchScreenButton.VISIBILITY_ALWAYS
+	var hit_shape := RectangleShape2D.new()
+	hit_shape.size = HEAL_TOUCH_SIZE
+	touch_button.shape = hit_shape
+	touch_button.position = health_track.position
+	add_child(touch_button)
+
+func _update_responsive_layout() -> void:
+	var safe_margin := MOBILE_RIGHT_SAFE_MARGIN if OS.has_feature("mobile") else 0.0
+	var target_offset := get_viewport_rect().size.x - DESIGN_VIEWPORT_WIDTH - safe_margin
+	var offset_change := target_offset - _applied_right_offset
+	if is_zero_approx(offset_change):
+		return
+	for visual in [pause_icon, attack_icon, dash_icon, jump_icon]:
+		if visual:
+			visual.position.x += offset_change
+	if pause_button:
+		pause_button.position.x += offset_change
+	for touch_button in _right_touch_buttons:
+		touch_button.position.x += offset_change
+	_applied_right_offset = target_offset
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
@@ -97,12 +144,12 @@ func _update_joystick(screen_position: Vector2) -> void:
 	joystick.self_modulate = Color(0.7, 1.0, 1.0, 1.0)
 
 func _release_joystick() -> void:
-	var joystick_was_active := _joystick_touch_index >= 0 or _joystick_mouse_active
 	_joystick_touch_index = -1
 	_joystick_mouse_active = false
-	if joystick_was_active:
-		Input.action_release("move_left")
-		Input.action_release("move_right")
+	# The release touch event may not arrive while the scene tree is paused.
+	# Always clear both synthetic movement actions when resetting the joystick.
+	Input.action_release("move_left")
+	Input.action_release("move_right")
 	if joystick:
 		joystick.self_modulate = Color.WHITE
 
@@ -110,6 +157,7 @@ func _exit_tree() -> void:
 	_release_joystick()
 
 func _open_pause_menu() -> void:
+	_release_joystick()
 	var pause_menu := get_tree().get_first_node_in_group("pause_menu")
 	if pause_menu and pause_menu.has_method("open_menu"):
 		pause_menu.call("open_menu")
