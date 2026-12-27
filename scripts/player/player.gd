@@ -14,6 +14,8 @@ const ATTACK2_ACTIVE := 0.12
 const ATTACK2_RECOVERY := 0.21
 const ATTACK_CHAIN_DELAY := 0.09
 const HURT_TIME := 0.35
+const BURN_TICK_INTERVAL := 1.0
+const BURN_TICK_DAMAGE := 1
 const DASH_SPEED := 420.0
 const DASH_TIME := 0.18
 const DASH_INVULNERABILITY_TIME := DASH_TIME
@@ -22,10 +24,24 @@ const AIR_DASH_RUN_SPEED_SCALE := 4.0
 const AIR_DASH_TRAIL_INTERVAL := 0.035
 const AIR_DASH_TRAIL_LIFETIME := 0.18
 const COMBO_WINDOW := 0.35
+const DEATH_OVERLAY: PackedScene = preload("res://scenes/ui/Death.tscn")
+const PICKUP_FONT: FontFile = preload("res://assets/fonts/PressStart2P-Regular.ttf")
+const BOSS_ITEM_ICONS := {
+	"inti_zirah_golem": preload("res://assets/sprites/items/mob drob/inti_zirah_golem.png"),
+	"pedang_bayangan_violet": preload("res://assets/sprites/items/mob drob/pedang_bayangan_violet.png"),
+	"tanduk_api_iblis": preload("res://assets/sprites/items/mob drob/tanduk_api_iblis.png"),
+}
+const BOSS_ITEM_NAMES := {
+	"inti_zirah_golem": "INTI ZIRAH GOLEM",
+	"pedang_bayangan_violet": "PEDANG BAYANGAN VIOLET",
+	"tanduk_api_iblis": "TANDUK API IBLIS",
+}
 
 signal health_changed(current: int, maximum: int)
 signal energy_changed(current: int, maximum: int)
 signal died(player: Player)
+signal rusty_key_obtained
+signal boss_item_collected(item_id: String)
 
 @export var max_health := 10
 @export var max_energy := 5
@@ -37,7 +53,13 @@ var health: int
 var energy: int
 var is_invulnerable := false
 var invulnerability_time := 0.0
+var _burn_remaining := 0.0
+var _burn_tick_left := 0.0
+var _burn_particles: CPUParticles2D
+var _death_transition_running := false
 var dead := false
+var has_rusty_key := false
+var collected_boss_items: Array[String] = []
 var spawn_position := Vector2.ZERO
 var attacking := false
 var attack_type := 1
@@ -62,6 +84,9 @@ var _apex_played := false
 var _air_frames := 0
 var _slide_ending := false
 var _stomp_pass_through_enemy: Enemy
+var _dash_pass_through_bosses: Array[PhysicsBody2D] = []
+var _pickup_toast: Panel
+var _pickup_toast_tween: Tween
 
 var shake_time := 0.0
 var shake_amp := 0.0
@@ -82,6 +107,98 @@ var shake_amp := 0.0
 @onready var healing_sfx: AudioStreamPlayer = $HealingSfx
 @onready var run_sfx: AudioStreamPlayer = $RunSfx
 @onready var healing_sprite: AnimatedSprite2D = get_node_or_null("HealingSprite")
+
+
+func collect_boss_item(item_id: String) -> void:
+	if item_id.is_empty() or collected_boss_items.has(item_id):
+		return
+	collected_boss_items.append(item_id)
+	boss_item_collected.emit(item_id)
+	GameAudio.play_item_pickup()
+	_show_boss_item_notification(item_id)
+
+
+func _show_boss_item_notification(item_id: String) -> void:
+	if is_instance_valid(_pickup_toast):
+		if _pickup_toast_tween and _pickup_toast_tween.is_running():
+			_pickup_toast_tween.kill()
+		var previous_canvas := _pickup_toast.get_parent()
+		if is_instance_valid(previous_canvas):
+			previous_canvas.queue_free()
+
+	var canvas := CanvasLayer.new()
+	canvas.name = "BossItemNotification"
+	canvas.layer = 30
+	canvas.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(canvas)
+
+	var panel := Panel.new()
+	panel.anchor_left = 0.5
+	panel.anchor_right = 0.5
+	panel.offset_left = -132.0
+	panel.offset_top = -64.0
+	panel.offset_right = 132.0
+	panel.offset_bottom = -12.0
+	panel.modulate.a = 0.0
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#20283b")
+	style.border_color = Color("#d5bb79")
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(3)
+	panel.add_theme_stylebox_override("panel", style)
+	canvas.add_child(panel)
+
+	var icon := TextureRect.new()
+	icon.texture = BOSS_ITEM_ICONS.get(item_id)
+	icon.position = Vector2(10.0, 9.0)
+	icon.size = Vector2(34.0, 34.0)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(icon)
+
+	var heading := Label.new()
+	heading.position = Vector2(53.0, 8.0)
+	heading.size = Vector2(168.0, 14.0)
+	heading.text = "ITEM DIDAPATKAN"
+	heading.add_theme_font_override("font", PICKUP_FONT)
+	heading.add_theme_font_size_override("font_size", 5)
+	heading.add_theme_color_override("font_color", Color("#f1d98b"))
+	heading.add_theme_color_override("font_outline_color", Color("#111625"))
+	heading.add_theme_constant_override("outline_size", 2)
+	heading.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(heading)
+
+	var item_label := Label.new()
+	item_label.position = Vector2(53.0, 25.0)
+	item_label.size = Vector2(168.0, 20.0)
+	item_label.text = BOSS_ITEM_NAMES.get(item_id, item_id.to_upper())
+	item_label.add_theme_font_override("font", PICKUP_FONT)
+	item_label.add_theme_font_size_override("font_size", 5)
+	item_label.add_theme_color_override("font_color", Color("#f4e9cf"))
+	item_label.add_theme_color_override("font_outline_color", Color("#111625"))
+	item_label.add_theme_constant_override("outline_size", 2)
+	item_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	item_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(item_label)
+
+	_pickup_toast = panel
+	_pickup_toast_tween = create_tween()
+	_pickup_toast_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_pickup_toast_tween.tween_property(panel, "offset_top", 16.0, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_pickup_toast_tween.parallel().tween_property(panel, "offset_bottom", 68.0, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_pickup_toast_tween.parallel().tween_property(panel, "modulate:a", 1.0, 0.18)
+	_pickup_toast_tween.tween_interval(2.0)
+	_pickup_toast_tween.tween_property(panel, "modulate:a", 0.0, 0.2)
+	_pickup_toast_tween.tween_callback(func():
+		if is_instance_valid(canvas):
+			canvas.queue_free()
+		if _pickup_toast == panel:
+			_pickup_toast = null
+			_pickup_toast_tween = null
+	)
 
 
 func _ready() -> void:
@@ -118,6 +235,9 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if dead:
+		return
+	_update_burn(delta)
 	if dead:
 		return
 	combo_time_left = maxf(combo_time_left - delta, 0.0)
@@ -229,13 +349,15 @@ func _physics_process(delta: float) -> void:
 
 func _move_and_slide_with_stomp_pass_through() -> void:
 	move_and_slide()
+	_clear_dash_boss_exceptions()
 	if is_instance_valid(_stomp_pass_through_enemy):
 		var enemy_shape := _stomp_pass_through_enemy.get_node_or_null("CollisionShape2D") as CollisionShape2D
 		if enemy_shape and enemy_shape.shape and body_collision_shape.shape:
 			var player_bounds: Rect2 = body_collision_shape.global_transform * body_collision_shape.shape.get_rect()
 			var enemy_bounds: Rect2 = enemy_shape.global_transform * enemy_shape.shape.get_rect()
 			if player_bounds.position.y >= enemy_bounds.end.y:
-				remove_collision_exception_with(_stomp_pass_through_enemy)
+				if not _dash_pass_through_bosses.has(_stomp_pass_through_enemy):
+					remove_collision_exception_with(_stomp_pass_through_enemy)
 				_stomp_pass_through_enemy = null
 		return
 
@@ -254,6 +376,11 @@ func _start_dash() -> void:
 	if direction != 0.0:
 		facing = 1 if direction > 0.0 else -1
 	dashing = true
+	for node in get_tree().get_nodes_in_group("bosses"):
+		if node is PhysicsBody2D and not _dash_pass_through_bosses.has(node):
+			_dash_pass_through_bosses.append(node)
+			add_collision_exception_with(node)
+			node.add_collision_exception_with(self)
 	dash_time = DASH_TIME
 	invulnerability_time = DASH_INVULNERABILITY_TIME
 	is_invulnerable = true
@@ -274,6 +401,26 @@ func _start_dash() -> void:
 		sprite.speed_scale = 1.0
 		sprite.play("dash")
 	dash_sfx.play()
+
+
+func _clear_dash_boss_exceptions(force: bool = false) -> void:
+	if dashing and not force:
+		return
+	for index in range(_dash_pass_through_bosses.size() - 1, -1, -1):
+		var boss := _dash_pass_through_bosses[index]
+		if not is_instance_valid(boss):
+			_dash_pass_through_bosses.remove_at(index)
+			continue
+		var boss_shape := boss.get_node_or_null("CollisionShape2D") as CollisionShape2D
+		if not force and boss_shape and boss_shape.shape and body_collision_shape.shape:
+			var player_bounds: Rect2 = body_collision_shape.global_transform * body_collision_shape.shape.get_rect()
+			var boss_bounds: Rect2 = boss_shape.global_transform * boss_shape.shape.get_rect()
+			if player_bounds.intersects(boss_bounds, true):
+				continue
+		if _stomp_pass_through_enemy != boss:
+			remove_collision_exception_with(boss)
+		boss.remove_collision_exception_with(self)
+		_dash_pass_through_bosses.remove_at(index)
 
 
 func _spawn_air_dash_trail() -> void:
@@ -382,6 +529,60 @@ func _do_hitstop() -> void:
 	Engine.time_scale = 1.0
 
 
+func apply_burn(duration: float) -> void:
+	if dead or duration <= 0.0:
+		return
+	if _burn_remaining <= 0.0:
+		_burn_tick_left = BURN_TICK_INTERVAL
+	_burn_remaining = maxf(_burn_remaining, duration)
+	if not is_instance_valid(_burn_particles):
+		_burn_particles = CPUParticles2D.new()
+		_burn_particles.name = "BurnParticles"
+		_burn_particles.emitting = false
+		_burn_particles.amount = 18
+		_burn_particles.lifetime = 0.55
+		_burn_particles.local_coords = false
+		_burn_particles.position = body_collision_shape.position
+		_burn_particles.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+		_burn_particles.emission_rect_extents = Vector2(8, 15)
+		_burn_particles.direction = Vector2.UP
+		_burn_particles.spread = 30.0
+		_burn_particles.gravity = Vector2(0, -35)
+		_burn_particles.initial_velocity_min = 16.0
+		_burn_particles.initial_velocity_max = 32.0
+		_burn_particles.scale_amount_min = 2.0
+		_burn_particles.scale_amount_max = 4.0
+		var colors := Gradient.new()
+		colors.colors = PackedColorArray([Color("#fff19a"), Color("#ff692b"), Color("#a8271700")])
+		colors.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+		_burn_particles.color_ramp = colors
+		add_child(_burn_particles)
+	_burn_particles.emitting = true
+
+
+func _update_burn(delta: float) -> void:
+	if _burn_remaining <= 0.0:
+		return
+	var elapsed := minf(delta, _burn_remaining)
+	_burn_remaining = maxf(0.0, _burn_remaining - delta)
+	_burn_tick_left -= elapsed
+	while _burn_tick_left <= 0.00001 and not dead:
+		_burn_tick_left += BURN_TICK_INTERVAL
+		health = maxi(health - BURN_TICK_DAMAGE, 0)
+		health_changed.emit(health, max_health)
+		if health <= 0:
+			die()
+	if _burn_remaining <= 0.0:
+		_clear_burn()
+
+
+func _clear_burn() -> void:
+	_burn_remaining = 0.0
+	_burn_tick_left = 0.0
+	if is_instance_valid(_burn_particles):
+		_burn_particles.emitting = false
+
+
 func take_hit(direction: int, damage: int = 1) -> bool:
 	if dead or is_invulnerable or dashing:
 		return false
@@ -447,7 +648,9 @@ func die() -> void:
 	if dead:
 		return
 	dead = true
+	_clear_burn()
 	dashing = false
+	_clear_dash_boss_exceptions(true)
 	attacking = false
 	_attack_buffered = false
 	combo_time_left = 0.0
@@ -472,9 +675,27 @@ func die() -> void:
 		run_sfx.stop()
 	dead_sfx.play()
 	sprite.play("death")
+	_run_death_transition()
+
+
+func _run_death_transition() -> void:
+	if _death_transition_running:
+		return
+	_death_transition_running = true
+	var overlay := DEATH_OVERLAY.instantiate()
+	get_tree().root.add_child(overlay)
+	await overlay.play_death()
+	await overlay.restart_requested
+	if dead:
+		await overlay.play_respawn()
+	await overlay.fade_out()
+	if dead:
+		get_tree().reload_current_scene()
 
 
 func respawn(at: Vector2) -> void:
+	_clear_burn()
+	_clear_dash_boss_exceptions(true)
 	global_position = at
 	dead = false
 	health = max_health
@@ -491,8 +712,8 @@ func respawn(at: Vector2) -> void:
 	attack_time = 0.0
 	dash_time = 0.0
 	dash_cooldown = 0.0
-	is_invulnerable = false
-	invulnerability_time = 0.0
+	is_invulnerable = true
+	invulnerability_time = 0.85
 	facing = 1
 	hit_targets.clear()
 	_hit_this_attack = false
@@ -518,9 +739,6 @@ func respawn(at: Vector2) -> void:
 
 
 func _on_animation_finished() -> void:
-	if dead and sprite.animation == "death":
-		respawn(spawn_position)
-		return
 	if sprite.animation == "knockback_recover":
 		_recovering = false
 		return

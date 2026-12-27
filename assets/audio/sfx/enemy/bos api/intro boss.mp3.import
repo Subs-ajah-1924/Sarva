@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bjdj4xanhr3og"
+path="res://.godot/imported/intro boss.mp3-a51ffb51179c3196bea99bd826e10370.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/sfx/enemy/bos api/intro boss.mp3"
+dest_files=["res://.godot/imported/intro boss.mp3-a51ffb51179c3196bea99bd826e10370.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

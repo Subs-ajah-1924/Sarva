@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://doiguhbk3o2n4"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/boss_health_bar.tscn" id="boss_health_ui"]
+[ext_resource type="Script" uid="uid://y25142ba8mwx" path="res://scripts/enemies/animated_enemy.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/world_health_bar.tscn" id="2_health_bar"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/enemies/demon_slime_frames.tres" id="3_frames"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/mob drob/tanduk_api_iblis.png" id="4_drop"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemy/bos api/serang keno.mp3" id="5_hit"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemy/bos api/serang rak keno.mp3" id="6_miss"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(34, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
+size = Vector2(42, 32)
+
+[node name="DemonSlime" type="CharacterBody2D" unique_id=434734916 groups=["enemies", "bosses"]]
+collision_layer = 2
+script = ExtResource("1_script")
+knockback_resist_health_fraction = 0.25
+use_custom_result_sounds = true
+sprite_faces_left = true
+death_drop_id = "tanduk_api_iblis"
+death_drop_texture = ExtResource("4_drop")
+animation_cache_key = "demon_slime"
+animation_specs = Array[Dictionary]([{
+"files": ["res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/01_demon_idle/demon_idle_1.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/01_demon_idle/demon_idle_2.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/01_demon_idle/demon_idle_3.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/01_demon_idle/demon_idle_4.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/01_demon_idle/demon_idle_5.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/01_demon_idle/demon_idle_6.png"],
+"fps": 8,
+"loop": true,
+"name": "idle"
+}, {
+"files": ["res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_1.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_2.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_3.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_4.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_5.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_6.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_7.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_8.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_9.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_10.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_11.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_12.png"],
+"fps": 12,
+"loop": true,
+"name": "walk"
+}, {
+"files": ["res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_1.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_2.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_3.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_4.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_5.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_6.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_7.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_8.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_9.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_10.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_11.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_12.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_13.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_14.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_15.png"],
+"fps": 14,
+"loop": false,
+"name": "attack"
+}, {
+"files": ["res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/04_demon_take_hit/demon_take_hit_1.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/04_demon_take_hit/demon_take_hit_2.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/04_demon_take_hit/demon_take_hit_3.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/04_demon_take_hit/demon_take_hit_4.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/04_demon_take_hit/demon_take_hit_5.png"],
+"fps": 14,
+"loop": false,
+"name": "hurt"
+}, {
+"files": ["res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_1.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_2.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_3.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_4.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_5.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_6.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_7.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_8.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_9.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_10.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_11.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_12.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_13.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_14.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_15.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_16.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_17.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_18.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_19.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_20.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_21.png", "res://assets/sprites/enemies/bosses/sub_boss/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_22.png"],
+"fps": 13,
+"loop": false,
+"name": "death"
+}])
+move_speed = 50.0
+detection_range = 180.0
+attack_range = 60.0
+cooldown = 1.6
+windup = 0.68
+active_time = 0.22
+hurt_duration = 0.3
+knockback_speed = 110.0
+max_health = 14
+attack_damage = 1
+burn_duration = 2.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2003595976]
+position = Vector2(0, -1.6898756)
+scale = Vector2(0.73362494, 0.733625)
+sprite_frames = ExtResource("3_frames")
+animation = &"idle"
+offset = Vector2(0, -69)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1651365673]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=126780567]
+position = Vector2(-46, -24)
+collision_layer = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=924470864]
+position = Vector2(8, 3)
+shape = SubResource("RectangleShape2D_attack")
+
+[node name="WorldHealthBar" parent="." unique_id=288126941 instance=ExtResource("2_health_bar")]
+visible = false
+position = Vector2(0, -104)
+
+[node name="AttackSfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_miss")
+volume_db = 0.0
+max_distance = 500.0
+
+[node name="HitSfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_hit")
+volume_db = 0.0
+max_distance = 500.0
+
+[node name="BossHealthBar" parent="." instance=ExtResource("boss_health_ui")]
+style = 1

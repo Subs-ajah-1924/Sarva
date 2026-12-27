@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/flying_obelisk.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/items/flying_obelisk_frames.tres" id="2_frames"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/etc/pixel-chat-bubble.svg" id="3_prompt"]
+
+[sub_resource type="CircleShape2D" id="InteractionRange"]
+radius = 68.0
+
+[node name="FlyingObelisk" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.28, 0.28)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
+texture_filter = 1
+
+[node name="InteractionRange" type="CollisionShape2D" parent="."]
+shape = SubResource("InteractionRange")
+
+[node name="ChatPrompt" type="Sprite2D" parent="."]
+visible = false
+z_index = 10
+texture_filter = 1
+position = Vector2(0, -60)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("3_prompt")

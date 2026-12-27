@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://ckcnrsckkluy8"]
+
+[ext_resource type="SpriteFrames" uid="uid://bwm7kt5hgtiky" path="res://assets/sprites/enemies/eyeball_frames.tres" id="1_frames"]
+[ext_resource type="Script" uid="uid://dhe4q05u7r6i0" path="res://scripts/enemies/eyeball.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/world_health_bar.tscn" id="3_health_bar"]
+
+[sub_resource type="RectangleShape2D" id="BodyShape"]
+size = Vector2(26, 28)
+
+[sub_resource type="RectangleShape2D" id="RollShape"]
+size = Vector2(34, 30)
+
+[node name="Eyeball" type="CharacterBody2D" unique_id=1875737087 groups=["enemies"]]
+collision_layer = 2
+script = ExtResource("2_script")
+max_health = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1289249965]
+texture_filter = 1
+position = Vector2(-64, -16)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("1_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1170174321]
+position = Vector2(0, -16)
+shape = SubResource("BodyShape")
+
+[node name="RollHitbox" type="Area2D" parent="." unique_id=1244512856]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RollHitbox" unique_id=675120074]
+position = Vector2(0, -16)
+shape = SubResource("RollShape")
+
+[node name="WorldHealthBar" parent="." instance=ExtResource("3_health_bar")]
+position = Vector2(0, -42)
+scale = Vector2(1.5, 1.5)
+
+[connection signal="health_changed" from="." to="WorldHealthBar" method="set_health"]

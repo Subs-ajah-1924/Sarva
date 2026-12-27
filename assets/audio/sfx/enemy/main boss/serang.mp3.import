@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b0ui0xvt4ojym"
+path="res://.godot/imported/serang.mp3-638b3c5dc93bba7e0114f267409a1523.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/sfx/enemy/main boss/serang.mp3"
+dest_files=["res://.godot/imported/serang.mp3-638b3c5dc93bba7e0114f267409a1523.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://xmh4ow0v5qby"
+path="res://.godot/imported/dieee.mp3-78298ed1ba1ded59921099843bcd8604.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/sfx/enemy/main boss/dieee.mp3"
+dest_files=["res://.godot/imported/dieee.mp3-78298ed1ba1ded59921099843bcd8604.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

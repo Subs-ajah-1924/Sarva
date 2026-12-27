@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://brmftev5kvyqu"
+path="res://.godot/imported/serang keno.mp3-d0aaaf846ef571d4a51c3366c5452df8.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/sfx/enemy/bos ungu/serang keno.mp3"
+dest_files=["res://.godot/imported/serang keno.mp3-d0aaaf846ef571d4a51c3366c5452df8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

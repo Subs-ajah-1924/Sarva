@@ -1,5 +1,8 @@
 extends Control
 
+const PRESSED_SPRITE := preload("res://scripts/ui/pressed_sprite.gd")
+const PRESSED_PATH := "res://assets/sprites/ui/buttons/pressed/stone_buttons_pressed/16px/"
+
 const OPEN_DURATION := 0.18
 const CLOSED_SCALE := Vector2(0.92, 0.92)
 const DESIGN_SIZE := Vector2(480.0, 270.0)
@@ -18,8 +21,14 @@ var _base_layout: Dictionary = {}
 
 
 func _ready() -> void:
+	PRESSED_SPRITE.bind(close_button, $PauseMenu/Close, preload(PRESSED_PATH + "btn_close_pressed.png"))
+	PRESSED_SPRITE.bind(restart_button, $PauseMenu/Restart, preload(PRESSED_PATH + "btn_restart_pressed.png"), $restart)
+	PRESSED_SPRITE.bind(exit_button, $PauseMenu/Exit, preload(PRESSED_PATH + "btn_exit_pressed.png"), $quit)
 	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	add_to_group("pause_menu")
+	close_button.pressed.connect(GameAudio.play_click)
+	restart_button.pressed.connect(GameAudio.play_click)
+	exit_button.pressed.connect(GameAudio.play_click)
 	close_button.pressed.connect(close_menu)
 	restart_button.pressed.connect(_show_restart_confirmation)
 	exit_button.pressed.connect(_show_quit_confirmation)

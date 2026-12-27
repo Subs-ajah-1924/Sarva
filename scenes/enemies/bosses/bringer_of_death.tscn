@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://demxp5ehisqjx"]
+
+[ext_resource type="Script" uid="uid://8w02xpxukvy2" path="res://scripts/enemies/bosses/bringer_of_death.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/world_health_bar.tscn" id="2_health_bar"]
+[ext_resource type="SpriteFrames" uid="uid://cl0b1asjpnoee" path="res://assets/sprites/enemies/bringer_of_death_frames.tres" id="3_frames"]
+[ext_resource type="PackedScene" path="res://scenes/ui/boss_health_bar.tscn" id="boss_health_ui"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemy/main boss/serang.mp3" id="attack_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemy/main boss/dieee.mp3" id="cast_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemy/main boss/growling.mp3" id="growling_sfx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(48, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
+size = Vector2(120, 124)
+
+[node name="BringerOfDeath" type="CharacterBody2D" unique_id=597152281 groups=["bosses", "enemies"]]
+collision_layer = 2
+script = ExtResource("1_script")
+animation_cache_key = "bringer_of_death"
+animation_specs = Array[Dictionary]([{
+"files": ["res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Idle/Bringer-of-Death_Idle_1.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Idle/Bringer-of-Death_Idle_2.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Idle/Bringer-of-Death_Idle_3.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Idle/Bringer-of-Death_Idle_4.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Idle/Bringer-of-Death_Idle_5.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Idle/Bringer-of-Death_Idle_6.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Idle/Bringer-of-Death_Idle_7.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Idle/Bringer-of-Death_Idle_8.png"],
+"fps": 7,
+"loop": true,
+"name": "idle"
+}, {
+"files": ["res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Walk/Bringer-of-Death_Walk_1.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Walk/Bringer-of-Death_Walk_2.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Walk/Bringer-of-Death_Walk_3.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Walk/Bringer-of-Death_Walk_4.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Walk/Bringer-of-Death_Walk_5.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Walk/Bringer-of-Death_Walk_6.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Walk/Bringer-of-Death_Walk_7.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Walk/Bringer-of-Death_Walk_8.png"],
+"fps": 9,
+"loop": true,
+"name": "walk"
+}, {
+"files": ["res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_1.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_2.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_3.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_4.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_5.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_6.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_7.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_8.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_9.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_10.png"],
+"fps": 14,
+"loop": false,
+"name": "attack"
+}, {
+"files": ["res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Cast/Bringer-of-Death_Cast_1.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Cast/Bringer-of-Death_Cast_2.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Cast/Bringer-of-Death_Cast_3.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Cast/Bringer-of-Death_Cast_4.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Cast/Bringer-of-Death_Cast_5.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Cast/Bringer-of-Death_Cast_6.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Cast/Bringer-of-Death_Cast_7.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Cast/Bringer-of-Death_Cast_8.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Cast/Bringer-of-Death_Cast_9.png"],
+"fps": 12,
+"loop": false,
+"name": "cast"
+}, {
+"files": ["res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Hurt/Bringer-of-Death_Hurt_1.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Hurt/Bringer-of-Death_Hurt_2.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Hurt/Bringer-of-Death_Hurt_3.png"],
+"fps": 12,
+"loop": false,
+"name": "hurt"
+}, {
+"files": ["res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_1.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_2.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_3.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_4.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_5.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_6.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_7.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_8.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_9.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_10.png"],
+"fps": 12,
+"loop": false,
+"name": "death"
+}, {
+"files": ["res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_1.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_2.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_3.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_4.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_5.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_6.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_7.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_8.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_9.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_10.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_11.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_12.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_13.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_14.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_15.png", "res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_16.png"],
+"fps": 14,
+"loop": false,
+"name": "spell"
+}])
+move_speed = 42.0
+detection_range = 220.0
+attack_range = 115.0
+vertical_attack_tolerance = 56.0
+cooldown = 1.8
+windup = 0.32
+active_time = 0.25
+hurt_duration = 0.32
+knockback_speed = 85.0
+max_health = 24
+attack_damage = 2
+attack_sound_at_windup = true
+sprite_faces_left = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1315190193]
+position = Vector2(-73.7032, 0)
+scale = Vector2(2.0473115, 2.0473115)
+sprite_frames = ExtResource("3_frames")
+animation = &"idle"
+offset = Vector2(0, -45.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1562068478]
+position = Vector2(0, -50)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=1081118432]
+position = Vector2(70, -38)
+collision_layer = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=1720489342]
+shape = SubResource("RectangleShape2D_attack")
+
+[node name="WorldHealthBar" parent="." unique_id=1980599453 instance=ExtResource("2_health_bar")]
+visible = false
+position = Vector2(0, -112)
+
+[node name="BossHealthBar" parent="." unique_id=1974483863 instance=ExtResource("boss_health_ui")]
+style = 3
+
+[node name="AttackSfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("attack_sfx")
+volume_db = 0.0
+max_distance = 700.0
+
+[node name="CastSfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("cast_sfx")
+volume_db = 0.0
+max_distance = 700.0
+
+[node name="GrowlingSfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("growling_sfx")
+volume_db = 0.0
+max_distance = 700.0

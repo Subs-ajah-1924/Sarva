@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bysmc7i7acbcw"
+path="res://.godot/imported/skill aktif.mp3-028d823b0f86a64bf5e98e526100b712.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/sfx/enemy/bos api/skill aktif.mp3"
+dest_files=["res://.godot/imported/skill aktif.mp3-028d823b0f86a64bf5e98e526100b712.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

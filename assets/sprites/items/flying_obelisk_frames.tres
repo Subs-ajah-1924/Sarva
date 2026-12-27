@@ -1,0 +1,135 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://npjxjceiwnub"]
+
+[ext_resource type="Texture2D" uid="uid://brb83w7kgyilk" path="res://assets/sprites/items/FlyingObelisk_no_lightnings_no_letter.png" id="1_texture"]
+
+[sub_resource type="AtlasTexture" id="Frame_00"]
+atlas = ExtResource("1_texture")
+region = Rect2(0, 0, 200, 400)
+
+[sub_resource type="AtlasTexture" id="Frame_01"]
+atlas = ExtResource("1_texture")
+region = Rect2(200, 0, 200, 400)
+
+[sub_resource type="AtlasTexture" id="Frame_02"]
+atlas = ExtResource("1_texture")
+region = Rect2(400, 0, 200, 400)
+
+[sub_resource type="AtlasTexture" id="Frame_03"]
+atlas = ExtResource("1_texture")
+region = Rect2(600, 0, 200, 400)
+
+[sub_resource type="AtlasTexture" id="Frame_04"]
+atlas = ExtResource("1_texture")
+region = Rect2(800, 0, 200, 400)
+
+[sub_resource type="AtlasTexture" id="Frame_05"]
+atlas = ExtResource("1_texture")
+region = Rect2(1000, 0, 200, 400)
+
+[sub_resource type="AtlasTexture" id="Frame_06"]
+atlas = ExtResource("1_texture")
+region = Rect2(1200, 0, 200, 400)
+
+[sub_resource type="AtlasTexture" id="Frame_07"]
+atlas = ExtResource("1_texture")
+region = Rect2(1400, 0, 200, 400)
+
+[sub_resource type="AtlasTexture" id="Frame_08"]
+atlas = ExtResource("1_texture")
+region = Rect2(1600, 0, 200, 400)
+
+[sub_resource type="AtlasTexture" id="Frame_09"]
+atlas = ExtResource("1_texture")
+region = Rect2(1800, 0, 200, 400)
+
+[sub_resource type="AtlasTexture" id="Frame_10"]
+atlas = ExtResource("1_texture")
+region = Rect2(2000, 0, 200, 400)
+
+[sub_resource type="AtlasTexture" id="Frame_11"]
+atlas = ExtResource("1_texture")
+region = Rect2(2200, 0, 200, 400)
+
+[sub_resource type="AtlasTexture" id="Frame_12"]
+atlas = ExtResource("1_texture")
+region = Rect2(2400, 0, 200, 400)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_01")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_02")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_03")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_04")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_05")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_06")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_07")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_08")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_09")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_09")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_08")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_07")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_06")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_05")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_04")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_03")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_02")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_01")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}]

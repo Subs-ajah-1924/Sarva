@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cxqkdd20qn3oi"]
+
+[ext_resource type="Script" uid="uid://dfxkkqco08u0u" path="res://scripts/ui/death_screen.gd" id="1_death"]
+[ext_resource type="Texture2D" uid="uid://o6hj65uhexel" path="res://assets/sprites/ui/buttons/pause-menu.png" id="2_panel"]
+[ext_resource type="Texture2D" uid="uid://b36h746200jh7" path="res://assets/sprites/ui/buttons/restart.png" id="3_restart"]
+[ext_resource type="FontFile" uid="uid://ddvcrr3n7yk7l" path="res://assets/fonts/PressStart2P-Regular.ttf" id="4_font"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("4_font")
+font_size = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_restart"]
+font = ExtResource("4_font")
+font_size = 5
+
+[node name="Death" type="CanvasLayer" unique_id=498795151]
+layer = 30
+script = ExtResource("1_death")
+
+[node name="Screen" type="Control" parent="." unique_id=981830330]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseMenu" type="Sprite2D" parent="Screen" unique_id=2043052207]
+position = Vector2(240, 135)
+scale = Vector2(0.28, 0.2)
+texture = ExtResource("2_panel")
+
+[node name="Restart" type="Sprite2D" parent="Screen/PauseMenu" unique_id=1340581107]
+position = Vector2(5.238159, 7.3043823)
+scale = Vector2(5.238178, 7.304349)
+texture = ExtResource("3_restart")
+
+[node name="Label" type="Label" parent="Screen" unique_id=1665618447]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 100.0
+offset_right = 331.0
+offset_bottom = 120.0
+text = "Kamu Mati..."
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="Screen" unique_id=700407654]
+layout_mode = 0
+offset_left = 203.0
+offset_top = 150.0
+offset_right = 283.0
+offset_bottom = 166.0
+text = "restart"
+label_settings = SubResource("LabelSettings_restart")
+horizontal_alignment = 1
+vertical_alignment = 1

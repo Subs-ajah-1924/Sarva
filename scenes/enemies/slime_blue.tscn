@@ -1,0 +1,166 @@
+[gd_scene load_steps=7 format=3 uid="uid://dvf6b6mnh6jsw"]
+
+[ext_resource type="Script" uid="uid://y25142ba8mwx" path="res://scripts/enemies/animated_enemy.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/world_health_bar.tscn" id="2_health_bar"]
+[ext_resource type="SpriteFrames" uid="uid://16lx2lcvglye" path="res://assets/sprites/enemies/blue_slime_frames.tres" id="3_frames"]
+[ext_resource type="AudioStreamMP3" uid="uid://b648rusnlue2l" path="res://assets/audio/sfx/enemy/slime.mp3" id="4_attack_sfx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(18, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
+size = Vector2(16, 12)
+
+[node name="BlueSlime" type="CharacterBody2D" unique_id=710212643 groups=["enemies"]]
+collision_layer = 2
+script = ExtResource("1_script")
+animation_cache_key = "blue_slime"
+animation_specs = Array[Dictionary]([{
+"columns": 12,
+"fps": 8,
+"frame_count": 8,
+"frame_height": 80,
+"frame_width": 80,
+"loop": true,
+"name": "idle",
+"sheet": "res://assets/sprites/enemies/Slime_Enemy_Pixel_Monsters_Vol_1/Slime/spritesheets/blue/idle.png",
+"start_frame": 0
+}, {
+"columns": 12,
+"fps": 12,
+"frame_count": 6,
+"frame_height": 80,
+"frame_width": 80,
+"loop": true,
+"name": "walk",
+"sheet": "res://assets/sprites/enemies/Slime_Enemy_Pixel_Monsters_Vol_1/Slime/spritesheets/blue/walk.png",
+"start_frame": 0
+}, {
+"columns": 12,
+"fps": 12,
+"frame_count": 12,
+"frame_height": 80,
+"frame_width": 80,
+"loop": false,
+"name": "attack",
+"sheet": "res://assets/sprites/enemies/Slime_Enemy_Pixel_Monsters_Vol_1/Slime/spritesheets/blue/attack.png",
+"start_frame": 0
+}, {
+"columns": 12,
+"fps": 15,
+"frame_count": 5,
+"frame_height": 80,
+"frame_width": 80,
+"loop": false,
+"name": "hurt",
+"sheet": "res://assets/sprites/enemies/Slime_Enemy_Pixel_Monsters_Vol_1/Slime/spritesheets/blue/hurt1.png",
+"start_frame": 0
+}, {
+"columns": 12,
+"fps": 15,
+"frame_count": 5,
+"frame_height": 80,
+"frame_width": 80,
+"loop": false,
+"name": "hurt_alt",
+"sheet": "res://assets/sprites/enemies/Slime_Enemy_Pixel_Monsters_Vol_1/Slime/spritesheets/blue/hurt2.png",
+"start_frame": 0
+}, {
+"columns": 12,
+"fps": 12,
+"frame_count": 10,
+"frame_height": 80,
+"frame_width": 80,
+"loop": false,
+"name": "death",
+"sheet": "res://assets/sprites/enemies/Slime_Enemy_Pixel_Monsters_Vol_1/Slime/spritesheets/blue/death.png",
+"start_frame": 0
+}, {
+"columns": 12,
+"fps": 12,
+"frame_count": 8,
+"frame_height": 80,
+"frame_width": 80,
+"loop": false,
+"name": "bounce",
+"sheet": "res://assets/sprites/enemies/Slime_Enemy_Pixel_Monsters_Vol_1/Slime/spritesheets/blue/bounce.png",
+"start_frame": 0
+}, {
+"columns": 12,
+"fps": 12,
+"frame_count": 8,
+"frame_height": 80,
+"frame_width": 80,
+"loop": false,
+"name": "bounce_displaced",
+"sheet": "res://assets/sprites/enemies/Slime_Enemy_Pixel_Monsters_Vol_1/Slime/spritesheets/blue/bounce_displaced.png",
+"start_frame": 0
+}, {
+"columns": 12,
+"fps": 12,
+"frame_count": 7,
+"frame_height": 80,
+"frame_width": 80,
+"loop": false,
+"name": "slide_start",
+"sheet": "res://assets/sprites/enemies/Slime_Enemy_Pixel_Monsters_Vol_1/Slime/spritesheets/blue/slide_start.png",
+"start_frame": 0
+}, {
+"columns": 12,
+"fps": 12,
+"frame_count": 6,
+"frame_height": 80,
+"frame_width": 80,
+"loop": true,
+"name": "slide_loop",
+"sheet": "res://assets/sprites/enemies/Slime_Enemy_Pixel_Monsters_Vol_1/Slime/spritesheets/blue/slide_loop.png",
+"start_frame": 0
+}, {
+"columns": 12,
+"fps": 12,
+"frame_count": 7,
+"frame_height": 80,
+"frame_width": 80,
+"loop": false,
+"name": "revive",
+"sheet": "res://assets/sprites/enemies/Slime_Enemy_Pixel_Monsters_Vol_1/Slime/spritesheets/blue/revive.png",
+"start_frame": 0
+}])
+move_speed = 45.0
+detection_range = 140.0
+attack_range = 30.0
+cooldown = 1.4
+windup = 0.3
+active_time = 0.2
+hurt_duration = 0.35
+knockback_speed = 130.0
+max_health = 3
+attack_damage = 1
+
+[node name="AttackSfx" type="AudioStreamPlayer2D" parent="." unique_id=836154271]
+stream = ExtResource("4_attack_sfx")
+volume_db = -2.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1709732095]
+position = Vector2(2.0000002, 18.000004)
+scale = Vector2(1.05, 1.05)
+sprite_frames = ExtResource("3_frames")
+animation = &"bounce"
+offset = Vector2(0, -22)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1978874957]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=580813033]
+position = Vector2(15, -8)
+collision_layer = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=64677501]
+position = Vector2(-5, 2)
+shape = SubResource("RectangleShape2D_attack")
+
+[node name="WorldHealthBar" parent="." unique_id=42745302 instance=ExtResource("2_health_bar")]
+position = Vector2(0, -66)

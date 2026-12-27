@@ -1,7 +1,10 @@
 extends Control
 
+signal interact_pressed
+
 const HEALTH_FRAME = preload("res://assets/sprites/ui/healthbar/healthbar_frame.png")
 const ENERGY_TEXTURE = preload("res://assets/sprites/ui/healthbar/hands_frame.png")
+const INTERACT_TEXTURE = preload("res://assets/sprites/ui/buttons/pixel-interact-button.svg")
 const HEALTH_FILL_WIDTH := 84.0
 const HEALTH_FILL_HEIGHT := 14.0
 const HEALTH_TRACK_WIDTH := 84.0
@@ -29,6 +32,7 @@ var max_energy := 5
 @onready var joystick: Sprite2D = get_node_or_null("Joystick")
 @onready var pause_icon: Sprite2D = get_node_or_null("HealthbarTrack/Pause")
 @onready var attack_icon: Sprite2D = get_node_or_null("Attack")
+@onready var attack_touch: TouchScreenButton = get_parent().get_node_or_null("AttackTouch")
 @onready var dash_icon: Sprite2D = get_node_or_null("Dash")
 @onready var jump_icon: Sprite2D = get_node_or_null("Jump")
 @onready var energy_frame: Sprite2D = get_node_or_null("HandsFill/HandsFrame")
@@ -38,9 +42,20 @@ var _joystick_touch_index := -1
 var _joystick_mouse_active := false
 var _right_touch_buttons: Array[TouchScreenButton] = []
 var _applied_right_offset := 0.0
+var _attack_texture: Texture2D
+var _attack_scale := Vector2.ONE
+var _interact_mode := false
 
 func _ready() -> void:
+	if attack_icon:
+		_attack_texture = attack_icon.texture
+		_attack_scale = attack_icon.scale
+	if attack_touch and not attack_touch.pressed.is_connected(_on_attack_touch_pressed):
+		attack_touch.pressed.connect(_on_attack_touch_pressed)
 	if pause_button:
+		const pressed_sprite := preload("res://scripts/ui/pressed_sprite.gd")
+		pressed_sprite.bind(pause_button, $HealthbarTrack/Pause, preload("res://assets/sprites/ui/buttons/pressed/stone_buttons_pressed/16px/btn_pause_pressed.png"))
+		pause_button.pressed.connect(GameAudio.play_click)
 		pause_button.pressed.connect(_open_pause_menu)
 	var hud_layer := get_parent()
 	if hud_layer:
@@ -63,6 +78,30 @@ func _ready() -> void:
 		energy_fill.region_enabled = true
 	_update_health()
 	_update_energy()
+
+func set_interact_mode(enabled: bool) -> void:
+	if _interact_mode == enabled:
+		return
+	_interact_mode = enabled
+	if attack_icon:
+		if enabled:
+			var displayed_attack_size := _attack_texture.get_size() * _attack_scale
+			attack_icon.texture = INTERACT_TEXTURE
+			var interact_texture_size := INTERACT_TEXTURE.get_size()
+			attack_icon.scale = Vector2(
+				displayed_attack_size.x / interact_texture_size.x,
+				displayed_attack_size.y / interact_texture_size.y
+			)
+		else:
+			attack_icon.texture = _attack_texture
+			attack_icon.scale = _attack_scale
+	if attack_touch:
+		attack_touch.action = "interact" if enabled else "attack"
+		attack_touch.process_mode = Node.PROCESS_MODE_ALWAYS if enabled else Node.PROCESS_MODE_INHERIT
+
+func _on_attack_touch_pressed() -> void:
+	if _interact_mode:
+		interact_pressed.emit()
 
 func _create_heal_touch_button() -> void:
 	if health_track == null:

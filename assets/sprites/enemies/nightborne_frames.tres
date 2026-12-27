@@ -1,0 +1,255 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_00.png" id="1_1thw4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_01.png" id="2_hlsch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_02.png" id="3_1ehsm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_03.png" id="4_k8qsn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_04.png" id="5_dh3ma"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_05.png" id="6_dlcwt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_06.png" id="7_lrg62"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_07.png" id="8_qc7g1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_08.png" id="9_314c1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_09.png" id="10_1rg5k"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_10.png" id="11_lkh3p"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_11.png" id="12_npc7v"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_00.png" id="13_fd71s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_01.png" id="14_257jc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_02.png" id="15_b47t4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_03.png" id="16_830uq"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_04.png" id="17_7b5eo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_05.png" id="18_jt7mq"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_06.png" id="19_mvrec"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_07.png" id="20_rj2sc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_08.png" id="21_roysp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_09.png" id="22_i6ebq"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_10.png" id="23_7lkm4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_11.png" id="24_007c4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_12.png" id="25_al57d"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_13.png" id="26_8nju8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_14.png" id="27_coogn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_15.png" id="28_il4qd"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_16.png" id="29_prwat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_17.png" id="30_pttpv"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_18.png" id="31_3txj0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_19.png" id="32_cboel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_20.png" id="33_binrg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_21.png" id="34_nm6ij"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_22.png" id="35_5j0oy"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/hurt/frame_00.png" id="36_1xie3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/hurt/frame_01.png" id="37_yrdpp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/hurt/frame_02.png" id="38_jbew0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/hurt/frame_03.png" id="39_ohnvc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/hurt/frame_04.png" id="40_rwtyv"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/idle/frame_00.png" id="41_1qm45"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/idle/frame_01.png" id="42_b34p6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/idle/frame_02.png" id="43_haduo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/idle/frame_03.png" id="44_3j5s5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/idle/frame_04.png" id="45_sobfb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/idle/frame_05.png" id="46_ytgmj"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/idle/frame_06.png" id="47_4tchi"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/idle/frame_07.png" id="48_rgr81"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/idle/frame_08.png" id="49_un5wa"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/run/frame_00.png" id="50_0yyhr"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/run/frame_01.png" id="51_pd2cr"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/run/frame_02.png" id="52_267ns"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/run/frame_03.png" id="53_5txwp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/run/frame_04.png" id="54_vmfpe"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/run/frame_05.png" id="55_abfvn"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1thw4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_hlsch")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1ehsm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_k8qsn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_dh3ma")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_dlcwt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_lrg62")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_qc7g1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_314c1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_1rg5k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_lkh3p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_npc7v")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_fd71s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_257jc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_b47t4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_830uq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_7b5eo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_jt7mq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_mvrec")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_rj2sc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_roysp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_i6ebq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_7lkm4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_007c4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_al57d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_8nju8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_coogn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_il4qd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_prwat")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_pttpv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_3txj0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_cboel")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_binrg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_nm6ij")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_5j0oy")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 14.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("36_1xie3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_yrdpp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_jbew0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_ohnvc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_rwtyv")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("41_1qm45")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_b34p6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_haduo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_3j5s5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_sobfb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_ytgmj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_4tchi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_rgr81")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_un5wa")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("50_0yyhr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_pd2cr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_267ns")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_5txwp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_vmfpe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_abfvn")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 13.0
+}]

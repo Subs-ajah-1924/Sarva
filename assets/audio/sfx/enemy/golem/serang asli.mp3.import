@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://birc213j1cmlh"
+path="res://.godot/imported/serang asli.mp3-2c0702d69a4dafb3b02a9d9b59086299.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/sfx/enemy/golem/serang asli.mp3"
+dest_files=["res://.godot/imported/serang asli.mp3-2c0702d69a4dafb3b02a9d9b59086299.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

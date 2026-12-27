@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://kud63cn6roga" path="res://assets/sprites/ui/buttons/dash.png" id="9_7l16x"]
 [ext_resource type="Texture2D" uid="uid://6r1qrprg5rsy" path="res://assets/sprites/ui/buttons/jump.png" id="10_gi43h"]
 
-[node name="Health and Energy Bar" type="Control" unique_id=1341036832]
+[node name="Health and Energy Bar" type="Control" unique_id=1341036832 groups=["player_hud"]]
 layout_mode = 3
 anchors_preset = 0
 offset_top = 3.0

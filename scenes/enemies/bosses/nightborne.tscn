@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://bgsm313lcd5mc"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/boss_health_bar.tscn" id="boss_health_ui"]
+[ext_resource type="Script" path="res://scripts/enemies/bosses/nightborne.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/world_health_bar.tscn" id="2_health_bar"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/enemies/nightborne_frames.tres" id="3_frames"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/mob drob/pedang_bayangan_violet.png" id="4_drop"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemy/bos ungu/serang keno.mp3" id="5_hit"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemy/bos ungu/serang rak keno.mp3" id="6_miss"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(30, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
+size = Vector2(47.5, 28)
+
+[node name="NightBorne" type="CharacterBody2D" unique_id=1187199575 groups=["enemies", "bosses"]]
+collision_layer = 2
+script = ExtResource("1_script")
+knockback_resist_health_fraction = 0.25
+use_custom_result_sounds = true
+death_drop_id = "pedang_bayangan_violet"
+death_drop_texture = ExtResource("4_drop")
+animation_cache_key = "nightborne"
+animation_specs = Array[Dictionary]([{
+"files": ["res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/idle/frame_00.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/idle/frame_01.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/idle/frame_02.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/idle/frame_03.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/idle/frame_04.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/idle/frame_05.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/idle/frame_06.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/idle/frame_07.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/idle/frame_08.png"],
+"fps": 10,
+"loop": true,
+"name": "idle"
+}, {
+"files": ["res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/run/frame_00.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/run/frame_01.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/run/frame_02.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/run/frame_03.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/run/frame_04.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/run/frame_05.png"],
+"fps": 13,
+"loop": true,
+"name": "walk"
+}, {
+"files": ["res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_00.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_01.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_02.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_03.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_04.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_05.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_06.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_07.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_08.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_09.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_10.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/attack/frame_11.png"],
+"fps": 14,
+"loop": false,
+"name": "attack"
+}, {
+"files": ["res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/hurt/frame_00.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/hurt/frame_01.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/hurt/frame_02.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/hurt/frame_03.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/hurt/frame_04.png"],
+"fps": 14,
+"loop": false,
+"name": "hurt"
+}, {
+"files": ["res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_00.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_01.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_02.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_03.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_04.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_05.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_06.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_07.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_08.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_09.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_10.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_11.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_12.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_13.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_14.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_15.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_16.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_17.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_18.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_19.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_20.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_21.png", "res://assets/sprites/enemies/bosses/sub_boss/NightBorne_sub_boss/frames/death/frame_22.png"],
+"fps": 14,
+"loop": false,
+"name": "death"
+}])
+move_speed = 66.0
+detection_range = 190.0
+attack_range = 48.0
+cooldown = 1.35
+windup = 0.38
+active_time = 0.18
+hurt_duration = 0.28
+max_health = 10
+attack_damage = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=797893077]
+scale = Vector2(0.8, 0.8)
+sprite_frames = ExtResource("3_frames")
+animation = &"idle"
+offset = Vector2(0, -50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1949595528]
+position = Vector2(0, -18)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=2029844297]
+position = Vector2(32, -21)
+collision_layer = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=1454347823]
+position = Vector2(-2.75, 2)
+shape = SubResource("RectangleShape2D_attack")
+
+[node name="WorldHealthBar" parent="." unique_id=835568607 instance=ExtResource("2_health_bar")]
+visible = false
+position = Vector2(0, -92)
+
+[node name="AttackSfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_miss")
+volume_db = 0.0
+max_distance = 500.0
+
+[node name="HitSfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_hit")
+volume_db = 0.0
+max_distance = 500.0
+
+[node name="BossHealthBar" parent="." instance=ExtResource("boss_health_ui")]
+style = 0

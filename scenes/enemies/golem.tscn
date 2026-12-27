@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://bvyx6d2nd04oh"]
+
+[ext_resource type="Script" path="res://scripts/enemies/golem.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/world_health_bar.tscn" id="2_health_bar"]
+[ext_resource type="SpriteFrames" uid="uid://41ksi6olubrp" path="res://assets/sprites/enemies/golem_frames.tres" id="3_frames"]
+[ext_resource type="Script" path="res://scripts/enemies/golem_walk_sfx.gd" id="4_walk_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemy/golem/walk.mp3" id="5_walk"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemy/golem/serang asli.mp3" id="6_attack"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(28, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
+size = Vector2(24, 22)
+
+[node name="Golem" type="CharacterBody2D" unique_id=683240544 groups=["enemies"]]
+collision_layer = 2
+script = ExtResource("1_script")
+attack_sound_at_windup = true
+animation_cache_key = "golem"
+animation_specs = Array[Dictionary]([{
+"columns": 4,
+"fps": 6,
+"frame_count": 4,
+"frame_height": 64,
+"frame_width": 64,
+"loop": true,
+"name": "idle",
+"sheet": "res://assets/sprites/enemies/Golem/Golem_IdleA.png",
+"start_frame": 0
+}, {
+"columns": 4,
+"fps": 6,
+"frame_count": 4,
+"frame_height": 64,
+"frame_width": 64,
+"loop": true,
+"name": "idle_alt",
+"sheet": "res://assets/sprites/enemies/Golem/Golem_IdleB.png",
+"start_frame": 0
+}, {
+"columns": 4,
+"fps": 9,
+"frame_count": 4,
+"frame_height": 64,
+"frame_width": 64,
+"loop": true,
+"name": "walk",
+"sheet": "res://assets/sprites/enemies/Golem/Golem_Run.png",
+"start_frame": 0
+}, {
+"columns": 4,
+"fps": 16,
+"frame_count": 8,
+"frame_height": 64,
+"frame_width": 64,
+"loop": false,
+"name": "attack",
+"sheet": "res://assets/sprites/enemies/Golem/Golem_AttackC.png",
+"start_frame": 0
+}, {
+"columns": 4,
+"fps": 14,
+"frame_count": 8,
+"frame_height": 64,
+"frame_width": 64,
+"loop": false,
+"name": "hurt",
+"sheet": "res://assets/sprites/enemies/Golem/Golem_HitA.png",
+"start_frame": 0
+}, {
+"columns": 4,
+"fps": 14,
+"frame_count": 8,
+"frame_height": 64,
+"frame_width": 64,
+"loop": false,
+"name": "hurt_alt",
+"sheet": "res://assets/sprites/enemies/Golem/Golem_HitB.png",
+"start_frame": 0
+}, {
+"columns": 4,
+"fps": 12,
+"frame_count": 12,
+"frame_height": 64,
+"frame_width": 64,
+"loop": false,
+"name": "death",
+"sheet": "res://assets/sprites/enemies/Golem/Golem_DeathB.png",
+"start_frame": 0
+}, {
+"columns": 4,
+"fps": 12,
+"frame_count": 8,
+"frame_height": 64,
+"frame_width": 64,
+"loop": false,
+"name": "death_alt",
+"sheet": "res://assets/sprites/enemies/Golem/Golem_DeathA.png",
+"start_frame": 0
+}, {
+"columns": 4,
+"fps": 12,
+"frame_count": 8,
+"frame_height": 64,
+"frame_width": 64,
+"loop": false,
+"name": "reset",
+"sheet": "res://assets/sprites/enemies/Golem/Golem_Reset.png",
+"start_frame": 0
+}, {
+"columns": 4,
+"fps": 12,
+"frame_count": 12,
+"frame_height": 64,
+"frame_width": 64,
+"loop": false,
+"name": "upgrade",
+"sheet": "res://assets/sprites/enemies/Golem/Golem_Upgrade.png",
+"start_frame": 0
+}])
+move_speed = 30.0
+detection_range = 150.0
+attack_range = 50.0
+cooldown = 1.75
+windup = 0.5
+hurt_duration = 0.38
+knockback_speed = 90.0
+max_health = 8
+attack_damage = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1918197975]
+scale = Vector2(1.53125, 1.53125)
+sprite_frames = ExtResource("3_frames")
+animation = &"hurt"
+offset = Vector2(0, -15)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=102527059]
+position = Vector2(-3, -20)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=1874017632]
+position = Vector2(42, -23)
+collision_layer = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=348588116]
+position = Vector2(-26, 6)
+shape = SubResource("RectangleShape2D_attack")
+
+[node name="WorldHealthBar" parent="." unique_id=617476583 instance=ExtResource("2_health_bar")]
+position = Vector2(0, -122)
+
+[node name="WalkSfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_walk")
+volume_db = -12.0
+max_distance = 450.0
+script = ExtResource("4_walk_script")
+
+[node name="AttackSfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_attack")
+volume_db = -8.0
+max_distance = 450.0

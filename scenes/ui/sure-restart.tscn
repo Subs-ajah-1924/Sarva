@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b0jhaffgeleey" path="res://assets/sprites/ui/buttons/close.png" id="2_scqjx"]
 [ext_resource type="Texture2D" uid="uid://b36h746200jh7" path="res://assets/sprites/ui/buttons/restart.png" id="3_jxmtv"]
 [ext_resource type="FontFile" uid="uid://ddvcrr3n7yk7l" path="res://assets/fonts/PressStart2P-Regular.ttf" id="4_dpa46"]
-[ext_resource type="Script" path="res://scripts/ui/confirmation_prompt.gd" id="5_confirmation_script"]
+[ext_resource type="Script" uid="uid://cwtv4nbaggjr" path="res://scripts/ui/confirmation_prompt.gd" id="5_confirmation_script"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_s0qkp"]
 font = ExtResource("4_dpa46")

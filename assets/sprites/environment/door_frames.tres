@@ -1,0 +1,104 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c88s2y5jxupwj"]
+
+[ext_resource type="Texture2D" uid="uid://c6emgfba54jhm" path="res://assets/sprites/environment/pintu_spritesheet.png" id="1_texture"]
+
+[sub_resource type="AtlasTexture" id="Frame_07"]
+atlas = ExtResource("1_texture")
+region = Rect2(196, 0, 28, 46)
+
+[sub_resource type="AtlasTexture" id="Frame_06"]
+atlas = ExtResource("1_texture")
+region = Rect2(168, 0, 28, 46)
+
+[sub_resource type="AtlasTexture" id="Frame_05"]
+atlas = ExtResource("1_texture")
+region = Rect2(140, 0, 28, 46)
+
+[sub_resource type="AtlasTexture" id="Frame_04"]
+atlas = ExtResource("1_texture")
+region = Rect2(112, 0, 28, 46)
+
+[sub_resource type="AtlasTexture" id="Frame_03"]
+atlas = ExtResource("1_texture")
+region = Rect2(84, 0, 28, 46)
+
+[sub_resource type="AtlasTexture" id="Frame_02"]
+atlas = ExtResource("1_texture")
+region = Rect2(56, 0, 28, 46)
+
+[sub_resource type="AtlasTexture" id="Frame_01"]
+atlas = ExtResource("1_texture")
+region = Rect2(28, 0, 28, 46)
+
+[sub_resource type="AtlasTexture" id="Frame_00"]
+atlas = ExtResource("1_texture")
+region = Rect2(0, 0, 28, 46)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_07")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_06")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_05")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_04")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_03")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_02")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_01")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_00")
+}],
+"loop": 0,
+"name": &"close",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_00")
+}],
+"loop": 1,
+"name": &"closed",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_01")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_02")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_03")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_04")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_05")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_06")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_07")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 12.0
+}]

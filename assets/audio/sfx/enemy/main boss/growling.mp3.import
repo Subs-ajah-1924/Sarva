@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://clsb0q1kpiivw"
+path="res://.godot/imported/growling.mp3-a264d29d258f5a8d873f907ae80c7155.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/sfx/enemy/main boss/growling.mp3"
+dest_files=["res://.godot/imported/growling.mp3-a264d29d258f5a8d873f907ae80c7155.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

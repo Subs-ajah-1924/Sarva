@@ -1,5 +1,9 @@
 extends Control
 
+const PRESSED_SPRITE := preload("res://scripts/ui/pressed_sprite.gd")
+const PLAY_PRESSED := preload("res://assets/sprites/ui/main menu/play_pressed.png")
+const QUIT_PRESSED := preload("res://assets/sprites/ui/main menu/quitgame_pressed.png")
+
 const BOB_AMPLITUDE := 1.5
 const BOB_SPEED := 2.2
 const SHADOW_LAG := 0.55
@@ -23,6 +27,8 @@ var _quit_confirmation: Control
 
 
 func _ready() -> void:
+	PRESSED_SPRITE.bind(start_button, $Bgbiru/Play, PLAY_PRESSED, $"Start Game")
+	start_button.pressed.connect(GameAudio.play_click)
 	start_button.pressed.connect(_start_game)
 	_create_quit_button()
 	animated_icon.play("default")
@@ -93,7 +99,9 @@ func _create_quit_button() -> void:
 	var hit_rect := (to_menu * quit_sprite.get_rect()).grow(8.0)
 	button.position = hit_rect.position
 	button.size = hit_rect.size
+	button.pressed.connect(GameAudio.play_click)
 	button.pressed.connect(_show_quit_confirmation)
+	PRESSED_SPRITE.bind(button, quit_sprite, QUIT_PRESSED, $Label)
 	add_child(button)
 
 

@@ -1,0 +1,301 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cl0b1asjpnoee"]
+
+[ext_resource type="Texture2D" uid="uid://cvr6o8hliwj3x" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_1.png" id="1_voa4r"]
+[ext_resource type="Texture2D" uid="uid://dyehsmm0q05ht" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_2.png" id="2_oo8fj"]
+[ext_resource type="Texture2D" uid="uid://bhi232331d6r7" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_3.png" id="3_1p0js"]
+[ext_resource type="Texture2D" uid="uid://dbswseq2g60qb" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_4.png" id="4_owdfy"]
+[ext_resource type="Texture2D" uid="uid://cx32e7vpnrp17" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_5.png" id="5_eneuk"]
+[ext_resource type="Texture2D" uid="uid://bnxsf5ylh0ys5" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_6.png" id="6_hhgb0"]
+[ext_resource type="Texture2D" uid="uid://d027240vbl3et" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_7.png" id="7_k3bsy"]
+[ext_resource type="Texture2D" uid="uid://6cwctxek4tw" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_8.png" id="8_6dfqw"]
+[ext_resource type="Texture2D" uid="uid://cjot2e8gi0d1f" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_9.png" id="9_11ors"]
+[ext_resource type="Texture2D" uid="uid://bb0b0813dorqf" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Attack/Bringer-of-Death_Attack_10.png" id="10_2p2wx"]
+[ext_resource type="Texture2D" uid="uid://byu1tkthonlxi" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Cast/Bringer-of-Death_Cast_1.png" id="11_gj85n"]
+[ext_resource type="Texture2D" uid="uid://c2ufkfj3oae0r" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Cast/Bringer-of-Death_Cast_2.png" id="12_cgwly"]
+[ext_resource type="Texture2D" uid="uid://rigatwv2slp4" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Cast/Bringer-of-Death_Cast_3.png" id="13_nck30"]
+[ext_resource type="Texture2D" uid="uid://doid38k0u1heq" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Cast/Bringer-of-Death_Cast_4.png" id="14_rn0sg"]
+[ext_resource type="Texture2D" uid="uid://4aeaa4o4ll4m" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Cast/Bringer-of-Death_Cast_5.png" id="15_14ef7"]
+[ext_resource type="Texture2D" uid="uid://dnsdjghs4bob0" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Cast/Bringer-of-Death_Cast_6.png" id="16_nlgh5"]
+[ext_resource type="Texture2D" uid="uid://6r0ns2xgkx8r" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Cast/Bringer-of-Death_Cast_7.png" id="17_c5vim"]
+[ext_resource type="Texture2D" uid="uid://csjek3q5mttry" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Cast/Bringer-of-Death_Cast_8.png" id="18_0k8hh"]
+[ext_resource type="Texture2D" uid="uid://b52qrhijxckja" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Cast/Bringer-of-Death_Cast_9.png" id="19_rst88"]
+[ext_resource type="Texture2D" uid="uid://dby56jv5apwq" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_1.png" id="20_3nyab"]
+[ext_resource type="Texture2D" uid="uid://fa4piv30sy4v" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_2.png" id="21_3fxct"]
+[ext_resource type="Texture2D" uid="uid://bthfpbxydomd6" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_3.png" id="22_rndan"]
+[ext_resource type="Texture2D" uid="uid://c0f5l64eqpjnn" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_4.png" id="23_onhan"]
+[ext_resource type="Texture2D" uid="uid://bd5bcot8k4rtv" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_5.png" id="24_isoe8"]
+[ext_resource type="Texture2D" uid="uid://dxovacvyn45r4" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_6.png" id="25_8aap0"]
+[ext_resource type="Texture2D" uid="uid://c6asr0xsowlpt" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_7.png" id="26_q1srg"]
+[ext_resource type="Texture2D" uid="uid://csauhicitr0ay" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_8.png" id="27_g0opr"]
+[ext_resource type="Texture2D" uid="uid://nqbpf881iwjm" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_9.png" id="28_yvwce"]
+[ext_resource type="Texture2D" uid="uid://cr7biwl8xnwvh" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Death/Bringer-of-Death_Death_10.png" id="29_yn5sl"]
+[ext_resource type="Texture2D" uid="uid://cckw0xl1m73ju" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Hurt/Bringer-of-Death_Hurt_1.png" id="30_ag72x"]
+[ext_resource type="Texture2D" uid="uid://dp647huot2ojj" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Hurt/Bringer-of-Death_Hurt_2.png" id="31_j0nvu"]
+[ext_resource type="Texture2D" uid="uid://bmvxnraxcihun" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Hurt/Bringer-of-Death_Hurt_3.png" id="32_br0yf"]
+[ext_resource type="Texture2D" uid="uid://c5gibxeqn5vcp" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Idle/Bringer-of-Death_Idle_1.png" id="33_4f4ry"]
+[ext_resource type="Texture2D" uid="uid://5lqcpynyki2f" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Idle/Bringer-of-Death_Idle_2.png" id="34_xm37b"]
+[ext_resource type="Texture2D" uid="uid://bw4sbsxp0ljwe" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Idle/Bringer-of-Death_Idle_3.png" id="35_n8y44"]
+[ext_resource type="Texture2D" uid="uid://ohvr2uvvfslh" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Idle/Bringer-of-Death_Idle_4.png" id="36_vtdvp"]
+[ext_resource type="Texture2D" uid="uid://bokqaerjr53gj" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Idle/Bringer-of-Death_Idle_5.png" id="37_btcwm"]
+[ext_resource type="Texture2D" uid="uid://cdjop3r18d5dn" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Idle/Bringer-of-Death_Idle_6.png" id="38_t8hut"]
+[ext_resource type="Texture2D" uid="uid://c2mw4toc8g5v5" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Idle/Bringer-of-Death_Idle_7.png" id="39_5yabx"]
+[ext_resource type="Texture2D" uid="uid://bduqabatjd8t3" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Idle/Bringer-of-Death_Idle_8.png" id="40_wiw83"]
+[ext_resource type="Texture2D" uid="uid://c16dmig8u263e" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_1.png" id="41_gbj6t"]
+[ext_resource type="Texture2D" uid="uid://bghurt1xes4xh" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_2.png" id="42_kfokd"]
+[ext_resource type="Texture2D" uid="uid://c5h3rpu8p8wk1" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_3.png" id="43_sbhyp"]
+[ext_resource type="Texture2D" uid="uid://dexcpm0pbx3sb" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_4.png" id="44_7mejy"]
+[ext_resource type="Texture2D" uid="uid://844c30ocjiav" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_5.png" id="45_yb4nx"]
+[ext_resource type="Texture2D" uid="uid://cj7fblywwwwq3" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_6.png" id="46_f64k7"]
+[ext_resource type="Texture2D" uid="uid://dic6338ktu8bj" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_7.png" id="47_7256n"]
+[ext_resource type="Texture2D" uid="uid://dn72ypytkx1wd" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_8.png" id="48_rw6ei"]
+[ext_resource type="Texture2D" uid="uid://2g7jt7bhu3hw" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_9.png" id="49_fkttm"]
+[ext_resource type="Texture2D" uid="uid://ddybh8rno8fae" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_10.png" id="50_s2ows"]
+[ext_resource type="Texture2D" uid="uid://dae1afaath31r" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_11.png" id="51_hhnld"]
+[ext_resource type="Texture2D" uid="uid://bh24tdk7etvme" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_12.png" id="52_yk0ey"]
+[ext_resource type="Texture2D" uid="uid://dv2yw227ntsea" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_13.png" id="53_aseun"]
+[ext_resource type="Texture2D" uid="uid://dr0sd2fk5cyad" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_14.png" id="54_62vqe"]
+[ext_resource type="Texture2D" uid="uid://0k25nxwqxrrd" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_15.png" id="55_4b1da"]
+[ext_resource type="Texture2D" uid="uid://4fapqsvjkg3b" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Spell/Bringer-of-Death_Spell_16.png" id="56_lk02y"]
+[ext_resource type="Texture2D" uid="uid://ctstvx01i623v" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Walk/Bringer-of-Death_Walk_1.png" id="57_5ce8c"]
+[ext_resource type="Texture2D" uid="uid://dwgoruyeciv52" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Walk/Bringer-of-Death_Walk_2.png" id="58_ky7vj"]
+[ext_resource type="Texture2D" uid="uid://cu1d2f8gfmluc" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Walk/Bringer-of-Death_Walk_3.png" id="59_41v5v"]
+[ext_resource type="Texture2D" uid="uid://d1sufq0t1dggw" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Walk/Bringer-of-Death_Walk_4.png" id="60_a0yty"]
+[ext_resource type="Texture2D" uid="uid://eiq0ykg5g61" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Walk/Bringer-of-Death_Walk_5.png" id="61_dlr53"]
+[ext_resource type="Texture2D" uid="uid://cbre26tu2q0g6" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Walk/Bringer-of-Death_Walk_6.png" id="62_c7w3o"]
+[ext_resource type="Texture2D" uid="uid://b54mcwhwf5gu8" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Walk/Bringer-of-Death_Walk_7.png" id="63_1001g"]
+[ext_resource type="Texture2D" uid="uid://c44serx1bmn7y" path="res://assets/sprites/enemies/bosses/Bringer-Of-Death-Main-Boss/Individual Sprite/Walk/Bringer-of-Death_Walk_8.png" id="64_nb5t0"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_voa4r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_oo8fj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1p0js")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_owdfy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_eneuk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_hhgb0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_k3bsy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_6dfqw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_11ors")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_2p2wx")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_gj85n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_cgwly")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_nck30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_rn0sg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_14ef7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_nlgh5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_c5vim")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_0k8hh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_rst88")
+}],
+"loop": 1,
+"name": &"cast",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_3nyab")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_3fxct")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_rndan")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_onhan")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_isoe8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_8aap0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_q1srg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_g0opr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_yvwce")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_yn5sl")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("30_ag72x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_j0nvu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_br0yf")
+}],
+"loop": 1,
+"name": &"hurt",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("33_4f4ry")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_xm37b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_n8y44")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_vtdvp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_btcwm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_t8hut")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_5yabx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_wiw83")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("41_gbj6t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_kfokd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_sbhyp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_7mejy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_yb4nx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_f64k7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_7256n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_rw6ei")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_fkttm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_s2ows")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_hhnld")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_yk0ey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_aseun")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_62vqe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_4b1da")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_lk02y")
+}],
+"loop": 1,
+"name": &"spell",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("57_5ce8c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_ky7vj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_41v5v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_a0yty")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_dlr53")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_c7w3o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_1001g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_nb5t0")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 9.0
+}]
