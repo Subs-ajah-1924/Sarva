@@ -5,6 +5,7 @@ const PLAY_PRESSED := preload("res://assets/sprites/ui/main menu/play_pressed.pn
 const SETTINGS_PRESSED := preload("res://assets/sprites/ui/main menu/settings_pressed.png")
 const CONTINUE_PRESSED := preload("res://assets/sprites/ui/main menu/continue_pressed.png")
 const QUIT_PRESSED := preload("res://assets/sprites/ui/main menu/quitgame_pressed.png")
+const INFO_PRESSED := preload("res://assets/sprites/ui/buttons/pressed/stone_buttons_pressed/16px/btn_info_pressed.png")
 
 const BOB_AMPLITUDE := 1.5
 const BOB_SPEED := 2.2
@@ -15,12 +16,14 @@ const DESIGN_SIZE := Vector2(480.0, 270.0)
 const MOBILE_SAFE_MARGIN := 16.0
 const QUIT_CONFIRMATION := preload("res://scenes/ui/sure-quit.tscn")
 const SETTINGS_MENU := preload("res://scenes/ui/settings_menu.tscn")
+const HOW_TO_PLAY := preload("res://scenes/ui/how_to_play.tscn")
 
 @onready var title: Label = $Sarva
 @onready var title_shadow: Label = $TitleShadow
 @onready var start_button: Button = $StartButton
 @onready var animated_icon: AnimatedSprite2D = $Bgbiru/Icon
 @onready var menu_character: AnimatedSprite2D = $Bgbiru/Char
+@onready var info_sprite: Sprite2D = $Bgbiru/Info
 @onready var settings_sprite: Sprite2D = $Bgbiru/Settings
 @onready var settings_label: Label = $SettingsLabel
 @onready var continue_sprite: Sprite2D = $Bgbiru/Continue
@@ -34,12 +37,15 @@ var _quit_confirmation: Control
 var _continue_button: Button
 var _settings_button: Button
 var _settings_panel: Control
+var _info_button: Button
+var _help_panel: Control
 
 
 func _ready() -> void:
 	PRESSED_SPRITE.bind(start_button, $Bgbiru/Play, PLAY_PRESSED, $"Start Game")
 	start_button.pressed.connect(GameAudio.play_click)
 	start_button.pressed.connect(_start_game)
+	_create_info_button()
 	_create_settings_button()
 	_create_continue_button()
 	_create_quit_button()
@@ -137,6 +143,23 @@ func _create_settings_button() -> void:
 	add_child(_settings_button)
 
 
+func _create_info_button() -> void:
+	_info_button = Button.new()
+	_info_button.name = "HowToPlayButton"
+	_info_button.flat = true
+	_info_button.focus_mode = Control.FOCUS_NONE
+	_info_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_info_button.modulate.a = 0.0
+	var to_menu := get_global_transform_with_canvas().affine_inverse() * info_sprite.get_global_transform_with_canvas()
+	var hit_rect := (to_menu * info_sprite.get_rect()).grow(5.0)
+	_info_button.position = hit_rect.position
+	_info_button.size = hit_rect.size
+	_info_button.pressed.connect(GameAudio.play_click)
+	_info_button.pressed.connect(_open_how_to_play)
+	PRESSED_SPRITE.bind(_info_button, info_sprite, INFO_PRESSED)
+	add_child(_info_button)
+
+
 func _open_settings_menu() -> void:
 	if is_instance_valid(_settings_panel):
 		return
@@ -147,6 +170,18 @@ func _open_settings_menu() -> void:
 
 func _on_settings_closed() -> void:
 	_settings_panel = null
+
+
+func _open_how_to_play() -> void:
+	if is_instance_valid(_help_panel):
+		return
+	_help_panel = HOW_TO_PLAY.instantiate() as Control
+	_help_panel.closed.connect(_on_how_to_play_closed)
+	add_child(_help_panel)
+
+
+func _on_how_to_play_closed() -> void:
+	_help_panel = null
 
 
 func _set_continue_visible(should_show: bool) -> void:
