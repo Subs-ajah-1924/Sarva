@@ -178,7 +178,7 @@ func _close_dialogue(teleport_after := false) -> void:
 	get_tree().paused = false
 	_teleport_after_dialogue = false
 	if teleport_after:
-		var error := get_tree().change_scene_to_file(teleport_scene_path)
+		var error: Error = await LoadingTransition.change_scene(teleport_scene_path)
 		if error != OK:
 			push_error("Gagal teleport ke lantai terakhir: %s" % error_string(error))
 	if is_instance_valid(_nearby_player):

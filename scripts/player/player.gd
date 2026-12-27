@@ -690,7 +690,8 @@ func _run_death_transition() -> void:
 		await overlay.play_respawn()
 	await overlay.fade_out()
 	if dead:
-		get_tree().reload_current_scene()
+		var current_scene_path := get_tree().current_scene.scene_file_path
+		await LoadingTransition.change_scene(current_scene_path)
 
 
 func respawn(at: Vector2) -> void:

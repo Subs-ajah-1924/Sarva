@@ -45,6 +45,8 @@ var _applied_right_offset := 0.0
 var _attack_texture: Texture2D
 var _attack_scale := Vector2.ONE
 var _interact_mode := false
+var _base_control_scales: Dictionary = {}
+var _base_touch_scales: Dictionary = {}
 
 func _ready() -> void:
 	if attack_icon:
@@ -76,8 +78,43 @@ func _ready() -> void:
 		health_track.region_enabled = true
 	if energy_fill:
 		energy_fill.region_enabled = true
+	for control_icon in [joystick, attack_icon, dash_icon, jump_icon]:
+		if control_icon:
+			_base_control_scales[control_icon] = control_icon.scale
+	for touch_button in _right_touch_buttons:
+		_base_touch_scales[touch_button] = touch_button.scale
 	_update_health()
 	_update_energy()
+	GameSettings.controls_opacity_changed.connect(set_controls_opacity)
+	GameSettings.controls_scale_changed.connect(set_controls_scale)
+	set_controls_opacity(GameSettings.controls_opacity)
+	set_controls_scale(GameSettings.controls_scale)
+
+
+func set_controls_opacity(value: float) -> void:
+	var alpha := clampf(value, 0.25, 1.0)
+	for control_icon in [joystick, attack_icon, dash_icon, jump_icon]:
+		if control_icon:
+			control_icon.self_modulate.a = alpha
+
+
+func set_controls_scale(value: float) -> void:
+	var multiplier := clampf(value, 0.75, 1.25)
+	for control_icon in [joystick, dash_icon, jump_icon]:
+		if is_instance_valid(control_icon):
+			var original_scale: Vector2 = _base_control_scales[control_icon]
+			control_icon.scale = original_scale * multiplier
+	if attack_icon:
+		var base_attack_scale: Vector2 = _base_control_scales.get(attack_icon, _attack_scale)
+		if _interact_mode:
+			var displayed_size := _attack_texture.get_size() * base_attack_scale * multiplier
+			attack_icon.scale = displayed_size / INTERACT_TEXTURE.get_size()
+		else:
+			attack_icon.scale = base_attack_scale * multiplier
+	for touch_button in _base_touch_scales:
+		if is_instance_valid(touch_button):
+			var original_touch_scale: Vector2 = _base_touch_scales[touch_button]
+			touch_button.scale = original_touch_scale * multiplier
 
 func set_interact_mode(enabled: bool) -> void:
 	if _interact_mode == enabled:
@@ -85,7 +122,7 @@ func set_interact_mode(enabled: bool) -> void:
 	_interact_mode = enabled
 	if attack_icon:
 		if enabled:
-			var displayed_attack_size := _attack_texture.get_size() * _attack_scale
+			var displayed_attack_size := _attack_texture.get_size() * _attack_scale * GameSettings.controls_scale
 			attack_icon.texture = INTERACT_TEXTURE
 			var interact_texture_size := INTERACT_TEXTURE.get_size()
 			attack_icon.scale = Vector2(
@@ -94,7 +131,7 @@ func set_interact_mode(enabled: bool) -> void:
 			)
 		else:
 			attack_icon.texture = _attack_texture
-			attack_icon.scale = _attack_scale
+			attack_icon.scale = _attack_scale * GameSettings.controls_scale
 	if attack_touch:
 		attack_touch.action = "interact" if enabled else "attack"
 		attack_touch.process_mode = Node.PROCESS_MODE_ALWAYS if enabled else Node.PROCESS_MODE_INHERIT
@@ -165,14 +202,14 @@ func _is_joystick_start(screen_position: Vector2) -> bool:
 	if joystick == null:
 		return false
 	var local_position := get_global_transform_with_canvas().affine_inverse() * screen_position
-	return local_position.distance_to(joystick.position) <= JOYSTICK_HIT_RADIUS
+	return local_position.distance_to(joystick.position) <= JOYSTICK_HIT_RADIUS * GameSettings.controls_scale
 
 func _update_joystick(screen_position: Vector2) -> void:
 	if joystick == null:
 		return
 	var local_position := get_global_transform_with_canvas().affine_inverse() * screen_position
 	var offset := local_position - joystick.position
-	var raw_axis := clampf(offset.x / JOYSTICK_MAX_DISTANCE, -1.0, 1.0)
+	var raw_axis := clampf(offset.x / (JOYSTICK_MAX_DISTANCE * GameSettings.controls_scale), -1.0, 1.0)
 	var direction := signf(raw_axis) if absf(raw_axis) > JOYSTICK_DEADZONE else 0.0
 	Input.action_release("move_left")
 	Input.action_release("move_right")
@@ -180,7 +217,7 @@ func _update_joystick(screen_position: Vector2) -> void:
 		Input.action_press("move_left")
 	elif direction > 0.0:
 		Input.action_press("move_right")
-	joystick.self_modulate = Color(0.7, 1.0, 1.0, 1.0)
+	joystick.self_modulate = Color(0.7, 1.0, 1.0, GameSettings.controls_opacity)
 
 func _release_joystick() -> void:
 	_joystick_touch_index = -1
@@ -190,7 +227,7 @@ func _release_joystick() -> void:
 	Input.action_release("move_left")
 	Input.action_release("move_right")
 	if joystick:
-		joystick.self_modulate = Color.WHITE
+		joystick.self_modulate = Color(1.0, 1.0, 1.0, GameSettings.controls_opacity)
 
 func _exit_tree() -> void:
 	_release_joystick()

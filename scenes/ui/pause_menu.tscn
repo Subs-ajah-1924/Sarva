@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://b0jhaffgeleey" path="res://assets/sprites/ui/buttons/close.png" id="2_2rlsb"]
 [ext_resource type="Texture2D" uid="uid://b36h746200jh7" path="res://assets/sprites/ui/buttons/restart.png" id="3_coo1x"]
 [ext_resource type="Texture2D" uid="uid://bifbsdaacb63d" path="res://assets/sprites/ui/buttons/settings.png" id="4_2jkta"]
-[ext_resource type="Texture2D" uid="uid://b8bw71u5wu5qd" path="res://assets/sprites/ui/buttons/sound_off.png" id="5_ht4ye"]
 [ext_resource type="Texture2D" uid="uid://h4jn0xenvlbi" path="res://assets/sprites/ui/buttons/sound_on.png" id="6_7yca1"]
 [ext_resource type="Texture2D" uid="uid://gtdt58ihul7w" path="res://assets/sprites/ui/buttons/exit.png" id="7_lrbnh"]
 [ext_resource type="FontFile" uid="uid://ddvcrr3n7yk7l" path="res://assets/fonts/PressStart2P-Regular.ttf" id="8_2rlsb"]
@@ -51,13 +50,8 @@ position = Vector2(-168.44446, 21.777771)
 scale = Vector2(3.1111107, 3.111111)
 texture = ExtResource("4_2jkta")
 
-[node name="SoundOff" type="Sprite2D" parent="PauseMenu" unique_id=1635186978]
-position = Vector2(142.66663, 127.55554)
-scale = Vector2(2.5277774, 2.5277777)
-texture = ExtResource("5_ht4ye")
-
-[node name="SoundOn" type="Sprite2D" parent="PauseMenu" unique_id=1608234518]
-position = Vector2(201.77783, 127.55554)
+[node name="MusicToggle" type="Sprite2D" parent="PauseMenu" unique_id=1608234518]
+position = Vector2(172.22223, 127.55554)
 scale = Vector2(2.5277789, 2.527779)
 texture = ExtResource("6_7yca1")
 

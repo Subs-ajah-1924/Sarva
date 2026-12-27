@@ -65,7 +65,7 @@ func _interact() -> void:
 		return
 	if _opened:
 		if _entry_ready:
-			var error := get_tree().change_scene_to_file("res://scenes/levels/level_2.tscn")
+			var error: Error = await LoadingTransition.change_scene("res://scenes/levels/level_2.tscn")
 			if error != OK:
 				push_error("Gagal membuka Level 2: %s" % error_string(error))
 		return

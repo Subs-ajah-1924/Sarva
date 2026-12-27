@@ -17,7 +17,10 @@ config/icon="res://assets/sprites/items/icons/icon baru.png"
 
 [autoload]
 
+GameSettings="*res://scripts/ui/game_settings.gd"
 GameAudio="*res://scripts/ui/game_audio.gd"
+LoadingTransition="*res://scripts/ui/loading_transition.gd"
+SaveManager="*res://scripts/ui/save_manager.gd"
 
 [display]
 

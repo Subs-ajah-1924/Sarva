@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://d1veulwxyd15j" path="res://assets/sprites/items/icons/lantern_spritesheet.png" id="7_ccc4y"]
 [ext_resource type="Texture2D" uid="uid://c1drnkxkyqo3a" path="res://assets/sprites/player/Spritesheets/01.Idle.png" id="8_5kh2v"]
 [ext_resource type="Script" uid="uid://cg13fdo740tti" path="res://scripts/ui/main_menu.gd" id="8_menu"]
+[ext_resource type="Texture2D" uid="uid://dqs6y8rfdyhvj" path="res://assets/sprites/ui/main menu/continue.png" id="10_continue"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7iedf"]
 atlas = ExtResource("7_ccc4y")
@@ -199,7 +200,7 @@ scale = Vector2(0.3361111, 0.3361111)
 texture = ExtResource("1_c33f1")
 
 [node name="Quitgame" type="Sprite2D" parent="Bgbiru" unique_id=920261641]
-position = Vector2(-429.75232, 217.56189)
+position = Vector2(-429.75232, 250.375)
 scale = Vector2(0.8832656, 1.0227262)
 texture = ExtResource("3_ur66n")
 
@@ -209,12 +210,17 @@ scale = Vector2(4.3698344, 4.3698344)
 texture = ExtResource("4_n70rl")
 
 [node name="Settings" type="Sprite2D" parent="Bgbiru" unique_id=1544517341]
-position = Vector2(-429.75195, 128.30576)
+position = Vector2(-429.75195, 71.75)
 scale = Vector2(0.88326406, 1.0227275)
 texture = ExtResource("2_n70rl")
 
+[node name="Continue" type="Sprite2D" parent="Bgbiru"]
+position = Vector2(-429.75195, 161.0)
+scale = Vector2(0.88326406, 1.0227275)
+texture = ExtResource("10_continue")
+
 [node name="Play" type="Sprite2D" parent="Bgbiru" unique_id=579171412]
-position = Vector2(-429.75195, 41.281036)
+position = Vector2(-429.75195, -17.875)
 scale = Vector2(0.88326406, 0.9994844)
 texture = ExtResource("1_w8bmh")
 
@@ -255,27 +261,35 @@ visible_ratio = 0.0
 [node name="Start Game" type="Label" parent="." unique_id=2020060029]
 layout_mode = 0
 offset_left = 60.0
-offset_top = 145.0
+offset_top = 125.0
 offset_right = 103.0
-offset_bottom = 155.0
+offset_bottom = 135.0
 text = "START"
 label_settings = SubResource("LabelSettings_body")
 
 [node name="Label" type="Label" parent="." unique_id=893182003]
 layout_mode = 0
 offset_left = 60.0
-offset_top = 204.0
+offset_top = 215.0
 offset_right = 108.0
-offset_bottom = 216.0
+offset_bottom = 225.0
 text = "QUIT"
 label_settings = SubResource("LabelSettings_body")
 
 [node name="Label2" type="Label" parent="." unique_id=566455317]
 layout_mode = 0
 offset_left = 60.0
-offset_top = 174.0
+offset_top = 185.0
 offset_right = 140.0
-offset_bottom = 186.0
+offset_bottom = 195.0
+text = "CONTINUE"
+label_settings = SubResource("LabelSettings_body")
+
+[node name="SettingsLabel" type="Label" parent="."]
+offset_left = 60.0
+offset_top = 155.0
+offset_right = 130.0
+offset_bottom = 165.0
 text = "SETTINGS"
 label_settings = SubResource("LabelSettings_body")
 
@@ -283,9 +297,9 @@ label_settings = SubResource("LabelSettings_body")
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 46.0
-offset_top = 136.0
+offset_top = 116.0
 offset_right = 184.0
-offset_bottom = 166.0
+offset_bottom = 146.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
